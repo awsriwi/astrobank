@@ -1,0 +1,69 @@
+/*
+ * Estilos de AstroBank con Tailwind CSS v4.
+ * TODO S1-04 · Laura: los tokens de @theme son PROVISIONALES; reemplazarlos con la guía de marca.
+ *
+ * En Tailwind v4 no hay tailwind.config.js: los colores y las fuentes de marca se declaran aquí,
+ * en @theme, y cada token genera sus clases (--color-primary → bg-primary, text-primary, border-primary...).
+ */
+
+@import "tailwindcss";
+
+/* Fuentes autoalojadas con @fontsource: un archivo por peso. Para otro peso, importar su archivo. */
+@import "@fontsource/bricolage-grotesque/600.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+@import "@fontsource/bricolage-grotesque/800.css";
+@import "@fontsource/instrument-sans/400.css";
+@import "@fontsource/instrument-sans/500.css";
+@import "@fontsource/instrument-sans/600.css";
+@import "@fontsource/instrument-sans/700.css";
+
+@theme {
+  /* Tipografía: Bricolage Grotesque en títulos (font-display) e Instrument Sans en el texto (fuente por defecto). */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Azul noche (principal): botones principales, enlaces, cifras clave y fondos oscuros (900-950). */
+  --color-primary-50: #f4f7fc;
+  --color-primary-100: #e7edf8;
+  --color-primary-200: #cedaee;
+  --color-primary-300: #a9bbdb;
+  --color-primary-400: #7c93bc;
+  --color-primary-500: #57709e;
+  --color-primary-600: #3e5682;
+  --color-primary-700: #2c426a;
+  --color-primary-800: #1c2e50;
+  --color-primary-900: #11203a;
+  --color-primary-950: #081226;
+  --color-primary: var(--color-primary-800);
+
+  /* Acento cálido apagado (latón): uso escaso, en detalles y distintivos; nunca como color de botón. */
+  --color-accent-100: #f8efe0;
+  --color-accent-300: #dcc6a1;
+  --color-accent-500: #b4925d;
+  --color-accent-700: #7a5e35; /* para texto sobre fondos claros */
+  --color-accent: var(--color-accent-500);
+
+  /* Neutros fríos */
+  --color-canvas: #f4f6f9; /* fondo de la página */
+  --color-surface: #ffffff; /* tarjetas y formularios */
+  --color-line: #dce0e7; /* divisores */
+  --color-line-strong: #868c99; /* bordes de campos (contraste ≥ 3:1) */
+  --color-ink: #121927; /* texto principal */
+  --color-ink-muted: #5b6473; /* texto secundario */
+
+  /* Estados: color para texto o ícono (contraste ≥ 4.5:1 sobre blanco) y fondo suave */
+  --color-success: #307451;
+  --color-success-soft: #e1f6e9;
+  --color-error: #a9443c;
+  --color-error-soft: #ffebe8;
+  --color-warning: #a25b24;
+  --color-warning-soft: #ffeedc;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}

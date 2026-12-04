@@ -1,0 +1,98 @@
+// S2-05 a S2-07 · Responsable: Juan M · Servicio de operaciones: validación de montos, depósito y retiro
+// S2-08 y S2-09 · Responsable: David · Servicio de operaciones: transferencias propias y a terceros
+// TODO: implementar según la guía (sección 4 · M4, nota de la sección 5 y criterios de la sección 8.1 · Operaciones)
+
+import { getAccountById, findAccountByNumber, updateAccount } from "../api/accounts.api.js";
+import { createTransaction } from "../api/transactions.api.js";
+
+/**
+ * Resultado de una operación exitosa: sirve para refrescar la interfaz y armar el comprobante.
+ * @typedef {Object} OperationResult
+ * @property {import("../api/accounts.api.js").Account[]} accounts Cuentas involucradas, con el saldo ya actualizado.
+ * @property {import("../api/transactions.api.js").Transaction[]} transactions Movimientos creados (dos en una transferencia).
+ */
+
+/**
+ * Convierte y valida el monto que escribió el usuario.
+ * El equipo decide si acepta decimales (la guía pide probar ese caso límite).
+ *
+ * @param {string | number} value
+ * @returns {number} El monto como número, mayor a 0.
+ * @throws {Error} Si está vacío, no es numérico, es negativo o es cero.
+ */
+export function parseAmount(value) {
+  throw new Error("TODO S2-05");
+}
+
+/**
+ * Deposita en una cuenta propia: suma al saldo y registra un movimiento "deposit".
+ *
+ * @param {Object} params
+ * @param {number} params.accountId
+ * @param {number} params.amount Monto ya validado con parseAmount.
+ * @param {string} [params.description]
+ * @returns {Promise<OperationResult>}
+ * @throws {Error} Si la cuenta no existe o está bloqueada.
+ * @throws {Error} Si falla alguna petición al backend.
+ */
+export async function deposit({ accountId, amount, description }) {
+  throw new Error("TODO S2-06");
+}
+
+/**
+ * Retira de una cuenta propia: resta del saldo y registra un movimiento "withdrawal".
+ *
+ * @param {Object} params
+ * @param {number} params.accountId
+ * @param {number} params.amount Monto ya validado con parseAmount.
+ * @param {string} [params.description]
+ * @returns {Promise<OperationResult>}
+ * @throws {Error} Si la cuenta no existe o está bloqueada.
+ * @throws {Error} Si el monto supera el saldo disponible.
+ * @throws {Error} Si falla alguna petición al backend.
+ */
+export async function withdraw({ accountId, amount, description }) {
+  throw new Error("TODO S2-07");
+}
+
+/**
+ * Transfiere entre dos cuentas del mismo usuario: registra "transfer_out" en el origen
+ * y "transfer_in" en el destino, con el mismo transferId.
+ * JSON Server no tiene transacciones atómicas (PATCH del origen, PATCH del destino y POST de
+ * los movimientos son peticiones separadas): si una falla hay que revertir o informar,
+ * y explicar en el README cómo se resolvió.
+ *
+ * @param {Object} params
+ * @param {number} params.fromAccountId
+ * @param {number} params.toAccountId
+ * @param {number} params.amount Monto ya validado con parseAmount.
+ * @param {string} [params.description]
+ * @returns {Promise<OperationResult>}
+ * @throws {Error} Si el origen y el destino son la misma cuenta.
+ * @throws {Error} Si alguna de las cuentas no existe o está bloqueada.
+ * @throws {Error} Si el monto supera el saldo disponible del origen.
+ * @throws {Error} Si falla alguna petición al backend (ver la nota sobre atomicidad).
+ */
+export async function transferBetweenOwnAccounts({ fromAccountId, toAccountId, amount, description }) {
+  throw new Error("TODO S2-08");
+}
+
+/**
+ * Transfiere a la cuenta de otra persona, buscándola por su número.
+ * Registra los mismos movimientos y tiene la misma nota de atomicidad que transferBetweenOwnAccounts.
+ *
+ * @param {Object} params
+ * @param {number} params.fromAccountId
+ * @param {string} params.targetNumber Número de la cuenta destino.
+ * @param {number} params.amount Monto ya validado con parseAmount.
+ * @param {string} [params.description]
+ * @returns {Promise<OperationResult>}
+ * @throws {Error} Si no existe una cuenta con ese número (con un mensaje claro para el usuario).
+ * @throws {Error} Si el destino es la misma cuenta de origen.
+ * @throws {Error} Si alguna de las cuentas está bloqueada.
+ * @throws {Error} Si el monto supera el saldo disponible del origen.
+ * @throws {Error} Si falla alguna petición al backend.
+ */
+export async function transferToThirdParty({ fromAccountId, targetNumber, amount, description }) {
+  throw new Error("TODO S2-09");
+}

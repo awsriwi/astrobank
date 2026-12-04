@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AstroBank · Registro</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/pages/register.js"></script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas text-ink">
+    <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
+      <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <img src="/img/logo.svg" alt="AstroBank" width="160" height="40" />
+        <nav aria-label="Navegación principal">
+          <!-- S1-05 · Laura: layout.js pinta aquí la navegación pública -->
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+      <h1 class="text-3xl font-bold text-primary">Registro</h1>
+      <!--
+        Lo que pide la guía para esta vista (sección 4 · M1 y criterios 8.1 · Autenticación):
+        - Formulario con nombre, documento, fecha de nacimiento, correo, teléfono y contraseña, cada input con su <label>.
+        - La fecha de nacimiento es obligatoria y no puede ser futura.
+        - La edad se calcula con día y mes: quien cumple 18 mañana todavía es menor de edad.
+        - Menor de 18 años: no se crea ningún registro en users y un mensaje (SweetAlert2) le indica que debe acercarse a la oficina más cercana.
+        - No se permiten dos usuarios con el mismo correo o documento.
+        - Registro exitoso: se crea en users y se redirige al login con un mensaje de éxito.
+        Lógica: src/pages/register.js · S1-06 y S1-07 · Juan M
+      -->
+    </main>
+
+    <footer class="bg-primary-950 text-primary-100">
+      <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son ficticios.</p>
+    </footer>
+  </body>
+</html>

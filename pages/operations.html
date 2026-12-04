@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AstroBank · Operaciones</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/pages/operations.js"></script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas text-ink">
+    <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
+      <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <img src="/img/logo.svg" alt="AstroBank" width="160" height="40" />
+        <nav aria-label="Navegación principal">
+          <!-- S1-05 · Laura: layout.js pinta aquí la navegación (cerrar sesión con confirmación: S1-09) -->
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+      <h1 class="text-3xl font-bold text-primary">Operaciones</h1>
+      <!--
+        Operaciones: operations.html?type=deposit | withdrawal | transfer
+        Lo que pide la guía para esta vista (sección 4 · M4 y criterios 8.1 · Operaciones):
+        - Página protegida: sin sesión activa redirige al login.
+        - deposit: depósito a una cuenta propia. withdrawal: retiro de una cuenta propia.
+        - transfer: transferencia entre cuentas propias o a terceros, buscando la cuenta destino por su número.
+        - Montos: no vacíos, numéricos, mayores a 0 y, en retiros y transferencias, sin superar el saldo disponible.
+        - No se transfiere a la misma cuenta de origen; una cuenta destino inexistente muestra un error claro.
+        - Una cuenta bloqueada no puede operar y el sistema lo informa.
+        - Antes de ejecutar: resumen y confirmación con SweetAlert2.
+        - Al ejecutar: se actualizan los saldos en JSON Server y en la interfaz sin recargar, y se registra el movimiento en transactions
+          (una transferencia genera transfer_out en el origen y transfer_in en el destino, con el mismo transferId).
+        - Al terminar: comprobante.
+        Lógica: src/pages/operations.js · S2-05 a S2-07 · Juan M · S2-08 y S2-09 · David
+      -->
+    </main>
+
+    <footer class="bg-primary-950 text-primary-100">
+      <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son ficticios.</p>
+    </footer>
+  </body>
+</html>

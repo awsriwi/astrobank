@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AstroBank · Perfil</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/pages/profile.js"></script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas text-ink">
+    <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
+      <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <img src="/img/logo.svg" alt="AstroBank" width="160" height="40" />
+        <nav aria-label="Navegación principal">
+          <!-- S1-05 · Laura: layout.js pinta aquí la navegación (cerrar sesión con confirmación: S1-09) -->
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+      <h1 class="text-3xl font-bold text-primary">Perfil</h1>
+      <!--
+        Lo que pide la guía para esta vista (sección 4 · M6 y criterios 8.1 · Historial y perfil):
+        - Página protegida: sin sesión activa redirige al login.
+        - Ver y editar los datos personales, excepto el documento.
+        - Cambiar la contraseña, validando la contraseña actual.
+        Lógica: src/pages/profile.js · S2-13 y S2-14 · Juan M
+      -->
+    </main>
+
+    <footer class="bg-primary-950 text-primary-100">
+      <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son ficticios.</p>
+    </footer>
+  </body>
+</html>

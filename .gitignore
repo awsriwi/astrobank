@@ -1,0 +1,11 @@
+# Dependencias
+node_modules/
+
+# Build de Vite
+dist/
+
+# Copia de trabajo de JSON Server (se crea con npm run reset a partir de db/db.json)
+db/db.local.json
+
+# Variables de entorno
+.env
