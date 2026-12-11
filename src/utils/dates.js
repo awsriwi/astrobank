@@ -66,5 +66,25 @@ export function formatDate(value) {
  * @throws {Error} Si birthDate no es válida o es futura.
  */
 export function calcAge(birthDate, today = new Date()) {
-  throw new Error("TODO S1-07");
+  const birth = parseLocalDate(birthDate);
+
+  if (!(today instanceof Date) || Number.isNaN(today.getTime())) {
+    throw new Error("La fecha de referencia no es válida.");
+  }
+
+  // Normalizamos "hoy" a medianoche local para comparar solo día, mes y año
+  const refToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+  if (birth > refToday) {
+    throw new Error(`La fecha de nacimiento no puede ser futura: ${birthDate}`);
+  }
+
+  let age = refToday.getFullYear() - birth.getFullYear();
+  const monthDiff = refToday.getMonth() - birth.getMonth();
+
+  if (monthDiff < 0 || (monthDiff === 0 && refToday.getDate() < birth.getDate())) {
+    age -= 1;
+  }
+
+  return age;
 }
