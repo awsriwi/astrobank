@@ -80,7 +80,59 @@ Luego abre <http://localhost:5173>: la raíz redirige a `pages/login.html`.
 
 ## Guía de marca
 
-> TODO S1-04 · Laura: paleta de colores, tipografía y logo, y cómo se aplicaron en Tailwind (tokens del bloque `@theme` en `src/styles/main.css`).
+1. Identidad de marca
+AstroBank es un prototipo académico de banca digital diseñado para facilitar la consulta de cuentas y la gestión de operaciones financieras. Su identidad busca transmitir confianza, claridad, elegancia e innovación. La estética minimalista de RappiCard sirve como referencia visual, sin reproducir sus logotipos ni otros activos de marca
+
+2. Logotipo 
+![alt text](logo.webp)
+
+La letra A estilizada identifica a AstroBank
+El nombre se presenta en minúsculas. La versión principal utiliza blanco y gris lavanda sobre fondos oscuros
+
+3. Paletas de colores
+| Token | HEX | Aplicación |
+|---|---|---|
+| `primary` | `#3B3B4E` | Botones principales y elementos de marca |
+| `secondary` | `#4D4E67` | Elementos secundarios y estados hover apropiados |
+| `accent` | `#A5A6BE` | Detalles destacados sobre fondos oscuros |
+| `bg` | `#111116` | Fondo general |
+| `surface` | `#191A22` | Tarjetas y contenedores oscuros |
+| `light` | `#F5F4F9` | Superficies claras |
+| `text` | `#F5F4F9` | Texto sobre fondos oscuros |
+| `text-dark` | `#191A22` | Texto sobre superficies claras |
+| `muted` | `#A5A6BE` | Texto secundario sobre fondos oscuros |
+| `border` | `#3B3B4E` | Bordes decorativos en superficies oscuras |
+| `success` | `#34D399` | Confirmaciones e ingresos sobre fondos oscuros |
+| `danger` | `#F87171` | Errores y egresos sobre fondos oscuros |
+| `warning` | `#F5CE75` | Advertencias sobre fondos oscuros |
+| `info` | `#93B4F5` | Información sobre fondos oscuros |
+
+4. Tipografía
+- Manrope: fuente principal para párrafos, tablas, botones, formularios y navegación. Pesos recomendados: 400 (regular), 500 (medio), 600 (semibold), 700 (bold)
+- Space Grotesk: títulos, encabezados, saldos y elementos destacados. Pesos recomendados: 500, 600 y 700
+
+Las fuentes se autoalojan mediante Fontsource. Con paquetes variables, los nombres CSS son Manrope Variable y Space Grotesk Variable
+
+| Elemento | Clases |
+|---|---|
+| Título principal | `font-display text-3xl font-bold` |
+| Título de sección | `font-display text-2xl font-semibold` |
+| Texto general | `font-primary text-base` |
+| Texto secundario oscuro | `font-primary text-sm text-muted` |
+| Saldos | `font-display text-3xl font-bold tabular-nums` |
+
+4. Bordes
+| Clase | Valor |
+|---|---|
+| `rounded-sm` | 8 px |
+| `rounded-md` | 12 px |
+| `rounded-lg` | 16 px |
+| `rounded-xl` | 24 px |
+
+5. Implementación con tailwind CSS 4
+Los tokens se centralizan en la directiva @theme del CSS principal
+
+(tokens del bloque `@theme` en `src/styles/main.css`).
 
 ## Cambiar de backend
 
