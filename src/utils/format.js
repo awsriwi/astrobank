@@ -1,5 +1,19 @@
 // S1-03 · Responsable: Bryan · Utilidades: formato de moneda, números de cuenta, tipos y texto para HTML
-// TODO: implementar según la guía (sección 4 · M2, M3 y M5 y criterios de la sección 8.1)
+
+// Se crea una sola vez y se reutiliza: crear un Intl.NumberFormat en cada llamada es más lento.
+const currencyFormatter = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP" });
+
+const ACCOUNT_TYPES = {
+  savings: "Ahorros",
+  checking: "Corriente",
+};
+
+const TRANSACTION_TYPES = {
+  deposit: "Depósito",
+  withdrawal: "Retiro",
+  transfer_out: "Transferencia enviada",
+  transfer_in: "Transferencia recibida",
+};
 
 /**
  * Formatea un monto como moneda local: pesos colombianos con Intl.NumberFormat("es-CO").
@@ -9,7 +23,10 @@
  * @throws {Error} Si amount no es un número finito.
  */
 export function formatCurrency(amount) {
-  throw new Error("TODO S1-03");
+  if (typeof amount !== "number" || !Number.isFinite(amount)) {
+    throw new Error(`Monto no válido: ${amount}`);
+  }
+  return currencyFormatter.format(amount);
 }
 
 /**
@@ -20,7 +37,10 @@ export function formatCurrency(amount) {
  * @throws {Error} Si number está vacío.
  */
 export function maskAccountNumber(number) {
-  throw new Error("TODO S1-03");
+  if (typeof number !== "string" || number.trim() === "") {
+    throw new Error("El número de cuenta está vacío.");
+  }
+  return `•••• ${number.slice(-4)}`;
 }
 
 /**
@@ -31,7 +51,11 @@ export function maskAccountNumber(number) {
  * @throws {Error} Si el tipo no existe.
  */
 export function formatAccountType(type) {
-  throw new Error("TODO S1-03");
+  // Object.hasOwn evita aceptar nombres heredados de Object, como "toString".
+  if (!Object.hasOwn(ACCOUNT_TYPES, type)) {
+    throw new Error(`Tipo de cuenta desconocido: ${type}`);
+  }
+  return ACCOUNT_TYPES[type];
 }
 
 /**
@@ -42,7 +66,10 @@ export function formatAccountType(type) {
  * @throws {Error} Si el tipo no existe.
  */
 export function formatTransactionType(type) {
-  throw new Error("TODO S1-03");
+  if (!Object.hasOwn(TRANSACTION_TYPES, type)) {
+    throw new Error(`Tipo de movimiento desconocido: ${type}`);
+  }
+  return TRANSACTION_TYPES[type];
 }
 
 /**
@@ -53,5 +80,11 @@ export function formatTransactionType(type) {
  * @returns {string} Ej.: "<b>Arriendo</b>" → "&lt;b&gt;Arriendo&lt;/b&gt;".
  */
 export function escapeHtml(text) {
-  throw new Error("TODO S1-03");
+  // El & va primero: si se reemplazara al final, dañaría los &lt; y &gt; ya puestos.
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
