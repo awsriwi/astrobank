@@ -47,5 +47,11 @@ export async function register(data) {
 }
 
 export async function login(email, password) {
-  throw new Error("TODO S1-08");
+  const user = await findUserByEmail(email.trim().toLowerCase());
+
+  if (!user || user.password !== password) {
+    throw createAuthError("INVALID_CREDENTIALS", "Correo o contraseña incorrectos.");
+  }
+
+  return user;
 }

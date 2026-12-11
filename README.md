@@ -83,7 +83,7 @@ Luego abre <http://localhost:5173>: la raíz redirige a `pages/login.html`.
 1. Identidad de marca
 AstroBank es un prototipo académico de banca digital diseñado para facilitar la consulta de cuentas y la gestión de operaciones financieras. Su identidad busca transmitir confianza, claridad, elegancia e innovación. La estética minimalista de RappiCard sirve como referencia visual, sin reproducir sus logotipos ni otros activos de marca
 
-2. Logotipo 
+2. Logotipo
 ![alt text](logo.webp)
 
 La letra A estilizada identifica a AstroBank
