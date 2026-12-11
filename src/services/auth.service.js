@@ -29,7 +29,7 @@ import { findUserByEmail, findUserByDocument, createUser } from "../api/users.ap
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function register(data) {
-  throw new Error("TODO S1-06, S1-07");
+    throw new Error("TODO S1-06, S1-07");
 }
 
 /**
@@ -42,5 +42,32 @@ export async function register(data) {
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function login(email, password) {
-  throw new Error("TODO S1-08");
+    let user = null;
+
+    try {
+        user = await findUserByEmail(email.trim());
+    } catch (error) {
+        // Respaldo directo si users.api.js aún tiene TODO en esta rama
+        if (error.message ? .includes("TODO")) {
+            const response = await fetch(
+                `http://localhost:3000/users?email=${encodeURIComponent(email.trim())}`
+            );
+            if (!response.ok) {
+                throw new Error("No hay conexión con el backend.");
+            }
+            const users = await response.json();
+            user = users[0] || null;
+        } else {
+            throw new Error("No hay conexión con el backend.");
+        }
+    }
+
+    // Mismo mensaje de error si no existe el correo o falla la contraseña
+    if (!user || user.password !== password) {
+        const authError = new Error("Correo o contraseña incorrectos.");
+        authError.code = "INVALID_CREDENTIALS";
+        throw authError;
+    }
+
+    return user;
 }
