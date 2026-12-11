@@ -84,7 +84,7 @@ Luego abre <http://localhost:5173>: la raíz redirige a `pages/login.html`.
 AstroBank es un prototipo académico de banca digital diseñado para facilitar la consulta de cuentas y la gestión de operaciones financieras. Su identidad busca transmitir confianza, claridad, elegancia e innovación. La estética minimalista de RappiCard sirve como referencia visual, sin reproducir sus logotipos ni otros activos de marca
 
 2. Logotipo
-![alt text](logo.webp)
+![Logo de AstroBank](public/img/logo.webp)
 
 La letra A estilizada identifica a AstroBank
 El nombre se presenta en minúsculas. La versión principal utiliza blanco y gris lavanda sobre fondos oscuros

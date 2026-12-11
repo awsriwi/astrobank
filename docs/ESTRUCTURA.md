@@ -16,7 +16,7 @@ astrobank/
 │   └── profile.html
 ├── public/                     Archivos que Vite sirve tal cual, sin procesarlos
 │   └── img/                    Imágenes del sitio
-│       └── logo.svg            Logo provisional: solo la palabra "AstroBank"
+│       └── logo.webp           Logo de la marca (S1-04)
 ├── src/                        Código del frontend, en ES Modules
 │   ├── config.js               La única URL del backend (API_URL)
 │   ├── api/                    Peticiones al backend; solo http.js usa fetch

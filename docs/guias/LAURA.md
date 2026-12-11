@@ -23,7 +23,7 @@ Tu trabajo es que AstroBank se vea igual en todas las pantallas: marca, layout, 
 
 **Qué entregas:** la paleta, la tipografía y el logo de AstroBank, aplicados como tokens de Tailwind, y la sección "Guía de marca" del README (entregable E5).
 
-**Archivos:** `src/styles/main.css` (bloque `@theme`), `public/img/logo.svg` y la sección "Guía de marca" de `README.md`.
+**Archivos:** `src/styles/main.css` (bloque `@theme`), `public/img/logo.webp` y la sección "Guía de marca" de `README.md`.
 
 **Cómo funcionan los tokens:** en Tailwind v4 no hay `tailwind.config.js`. Cada variable del bloque `@theme` crea sus clases:
 
