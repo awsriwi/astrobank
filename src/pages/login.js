@@ -46,8 +46,8 @@ export async function initLoginPage() {
     form.addEventListener("submit", async(event) => {
         event.preventDefault();
 
-        const email = document.getElementById("email") ? .value.trim() || "";
-        const password = document.getElementById("password") ? .value || "";
+        const email = document.getElementById("email")?.value.trim() || "";
+        const password = document.getElementById("password")?.value || "";
 
         if (!email || !password) {
             await notifyError("Campos incompletos", "Ingresa tu correo electrónico y contraseña.");

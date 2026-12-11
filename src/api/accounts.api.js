@@ -1,5 +1,4 @@
 // S1-03 · Responsable: Bryan · Capa de API: cuentas
-// TODO: implementar según la guía (sección 4 · M2 a M4, sección 5 y criterios de la sección 8)
 
 import { get, post, patch } from "./http.js";
 
@@ -23,7 +22,8 @@ import { get, post, patch } from "./http.js";
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function getAccountsByUser(userId) {
-  throw new Error("TODO S1-03");
+  const params = new URLSearchParams({ userId });
+  return await get(`/accounts?${params}`);
 }
 
 /**
@@ -34,7 +34,7 @@ export async function getAccountsByUser(userId) {
  * @throws {Error} Si la cuenta no existe (404) o no hay conexión con el backend.
  */
 export async function getAccountById(id) {
-  throw new Error("TODO S1-03");
+  return await get(`/accounts/${id}`);
 }
 
 /**
@@ -45,7 +45,9 @@ export async function getAccountById(id) {
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function findAccountByNumber(number) {
-  throw new Error("TODO S1-03");
+  const params = new URLSearchParams({ number });
+  const accounts = await get(`/accounts?${params}`);
+  return accounts[0] ?? null;
 }
 
 /**
@@ -56,7 +58,7 @@ export async function findAccountByNumber(number) {
  * @throws {Error} Si el backend rechaza la petición o no hay conexión.
  */
 export async function createAccount(data) {
-  throw new Error("TODO S1-03");
+  return await post("/accounts", data);
 }
 
 /**
@@ -68,5 +70,5 @@ export async function createAccount(data) {
  * @throws {Error} Si la cuenta no existe (404) o no hay conexión con el backend.
  */
 export async function updateAccount(id, changes) {
-  throw new Error("TODO S1-03");
+  return await patch(`/accounts/${id}`, changes);
 }
