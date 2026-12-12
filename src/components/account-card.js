@@ -1,6 +1,8 @@
 // S2-02, S2-03 · Responsable: Bryan · Componente: tarjeta de cuenta
 // S2-04 · Responsable: David · Componente: estado de bloqueo de la cuenta
-// TODO: implementar según la guía (sección 4 · M2 y M3 y criterios de la sección 8.1 · Dashboard y cuentas)
+// TODO S2-04: createStatusBadge (David)
+
+import { formatAccountType, formatCurrency, maskAccountNumber } from "../utils/format.js";
 
 /**
  * Crea la tarjeta de una cuenta: tipo, número enmascarado, saldo y estado, con enlace a
@@ -11,7 +13,36 @@
  * @throws {Error} Si falta algún dato de la cuenta (type, number, balance o status).
  */
 export function createAccountCard(account) {
-  throw new Error("TODO S2-02, S2-03");
+  if (!account.type || !account.number || typeof account.balance !== "number" || !account.status) {
+    throw new Error("A la cuenta le faltan datos para mostrarla.");
+  }
+
+  const card = document.createElement("article");
+  card.className = "flex flex-col gap-3 rounded-xl border border-border bg-surface p-5";
+
+  const header = document.createElement("div");
+  header.className = "flex flex-wrap items-center justify-between gap-2";
+
+  const title = document.createElement("h2");
+  title.className = "text-lg";
+  title.textContent = `Cuenta de ${formatAccountType(account.type)}`;
+  header.append(title, createStatusBadge(account.status));
+
+  const number = document.createElement("p");
+  number.className = "text-sm text-muted";
+  number.textContent = maskAccountNumber(account.number);
+
+  const balance = document.createElement("p");
+  balance.className = "text-2xl font-bold";
+  balance.textContent = formatCurrency(account.balance);
+
+  const link = document.createElement("a");
+  link.href = `account.html?id=${account.id}`;
+  link.className = "self-start text-sm font-semibold text-info hover:underline";
+  link.textContent = "Ver detalle y movimientos";
+
+  card.append(header, number, balance, link);
+  return card;
 }
 
 /**

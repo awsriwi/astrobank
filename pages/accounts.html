@@ -18,17 +18,11 @@
       </div>
     </header>
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-      <h1 class="text-3xl font-bold text-primary">Mis cuentas</h1>
-      <!--
-        Lo que pide la guía para esta vista (sección 4 · M3 y criterios 8.1 · Dashboard y cuentas):
-        - Página protegida: sin sesión activa redirige al login.
-        - Listado de las cuentas del usuario: tipo, número enmascarado, saldo y estado.
-        - Apertura de una cuenta nueva (Ahorros o Corriente) con número único generado automáticamente; queda con saldo 0 y estado active.
-        - Cada cuenta lleva a su detalle: account.html?id=<id>.
-        Lógica: src/pages/accounts.js · S2-02 y S2-03 · Bryan (bloqueo S2-04 · David)
-      -->
-    </main>
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+    <h1 class="text-3xl font-bold text-primary">Mis cuentas</h1>
+      <p id="accounts-empty" class="mt-6 text-muted" hidden>Todavía no tienes cuentas. Abre tu primera cuenta para empezar.</p>
+    <section id="accounts-list" aria-label="Listado de cuentas" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></section>
+  </main>
 
     <footer class="bg-primary-950 text-primary-100">
       <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son ficticios.</p>
