@@ -4,10 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AstroBank</title>
-    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
-    <!-- TODO S1-09 · Laura: redirigir según la sesión -->
-    <meta http-equiv="refresh" content="0; url=./pages/login.html" />
+    <link rel="icon" type="image/webp" href="/img/logo.webp" />
+
+    <script type="module">
+      import { getSession } from "/src/utils/session.js";
+      const user = getSession();
+      if (user) {
+        location.replace("./pages/dashboard.html");
+        } else { 
+          location.replace("./pages/login.html");
+        }
+    </script>
   </head>
+
+
+
   <body>
     <main>
       <p><a href="./pages/login.html">Ir a AstroBank</a></p>

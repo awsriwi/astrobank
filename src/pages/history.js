@@ -15,8 +15,17 @@
  * - Rango de fechas inválido (fecha inicial posterior a la final).
  * - Sin resultados para los filtros: estado vacío.
  *
- * @returns {Promise<void>}
+
  */
+
+import { requireAuth } from "../utils/session.js";
+import { renderLayout } from "../components/layout.js";
+
 export async function initHistoryPage() {
-  throw new Error("TODO S2-10 a S2-12");
-}
+    const user = requireAuth();
+    if (!user) return;
+    renderLayout({
+        activePage: "history",
+        user
+    });
+  }
