@@ -14,6 +14,13 @@ import "animate.css";
  * @returns {void}
  * @throws {Error} Si la página no tiene los elementos header, nav o footer.
  */
-export function renderLayout({ activePage, user = null }) {
+export function renderLayout({ activePage: "login", user = null }) {
   throw new Error("TODO S1-05");
+  
+ 
+}
+
+export function renderLayout({ activePage: "dashboard", user = usuario }) {
+  throw new Error("TODO S1-05");
+ 
 }
