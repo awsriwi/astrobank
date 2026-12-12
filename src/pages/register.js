@@ -4,6 +4,8 @@ import Swal from "sweetalert2";
 import { register } from "../services/auth.service.js";
 import { validateRegisterData } from "../utils/validators.js";
 import { showSuccess, showError, showWarning } from "../utils/alerts.js";
+import { renderLayout } from "../components/layout.js";
+
 
 const FIELDS = ["name", "document", "birthDate", "email", "phone", "password", "confirmPassword"];
 
@@ -69,6 +71,10 @@ function showFieldErrors(errors) {
  * @returns {Promise<void>}
  */
 export async function initRegisterPage() {
+  renderLayout({
+    activePage: "register"
+  });
+  
   const form = document.getElementById("register-form");
   const submitBtn = document.getElementById("submit-btn");
 

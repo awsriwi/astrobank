@@ -3,6 +3,7 @@ import Swal from "sweetalert2";
 import { login } from "../services/auth.service.js";
 import { saveSession, getSession } from "../utils/session.js";
 import { showError, showSuccess } from "../utils/alerts.js";
+import { renderLayout } from "../components/layout.js";
 
 async function notifyError(title, text) {
     try {
@@ -39,11 +40,14 @@ export async function initLoginPage() {
         window.location.href = "/pages/dashboard.html";
         return;
     }
+    renderLayout({
+        activePage: "login"
+    });
 
     const form = document.getElementById("login-form");
     if (!form) return;
 
-    form.addEventListener("submit", async(event) => {
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         const email = document.getElementById("email")?.value.trim() || "";
