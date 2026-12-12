@@ -12,7 +12,7 @@ const alertConfig = {
   buttonsStyling: false,
 
   customClass: {
-    popup: "bgsurface! text-text! rounded-xl! font-primary!",
+    popup: "bg-surface! text-text! rounded-xl! font-primary!",
 
     /*titulos de las alertas*/
     title: "font-display! text-text! font-bold!",
@@ -54,7 +54,7 @@ const alertConfig = {
     `,
 
     /*contenedor de botones*/
-    actions: gap-3
+    actions: "gap-3"
   },
 
   /*ANIMACIONES*/
@@ -78,7 +78,7 @@ export async function showSuccess(title, text) {
     titleText: title,
     text: text,
 
-    icon: "sucess",
+    icon: "success",
     iconColor: "var(--color-success)",
 
     confirmButtonText: "Continuar"
@@ -94,7 +94,7 @@ export async function showError(title, text) {
     text: text,
 
     icon: "error",
-    iconColor: "var(--color-danger",
+    iconColor: "var(--color-danger)",
 
     confirmButtonText: "Entendido"
   });
@@ -109,7 +109,7 @@ export async function showWarning(title, text) {
     text: text,
 
     icon: "warning",
-    iconColor: "var(--color-warning",
+    iconColor: "var(--color-warning)",
 
     confirmButtonText: "Entendido"
   });
