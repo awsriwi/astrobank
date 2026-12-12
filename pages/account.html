@@ -19,17 +19,36 @@
     </header>
 
     <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-      <h1 class="text-3xl font-bold text-primary">Detalle de cuenta</h1>
-      <!--
-        Detalle de una cuenta: account.html?id=<id>
-        Lo que pide la guía para esta vista (sección 4 · M3 y criterios 8.1 · Dashboard y cuentas):
-        - Página protegida: sin sesión activa redirige al login.
-        - Datos de la cuenta (tipo, número, saldo y estado) y sus movimientos.
-        - Bloqueo y desbloqueo de la cuenta con confirmación (SweetAlert2).
-        - Una cuenta bloqueada no permite depósitos, retiros ni transferencias, y el sistema lo informa.
-        - Solo se muestran cuentas del usuario autenticado: si el id no existe o es de otro usuario, error claro.
-        Lógica: src/pages/account.js · S2-02 · Bryan · bloqueo S2-04 · David
-      -->
+      <a href="accounts.html" class="text-sm font-semibold text-info hover:underline">← Volver a mis cuentas</a>
+      <h1 class="mt-4 text-3xl font-bold text-primary">Detalle de cuenta</h1>
+
+      <section aria-labelledby="account-type" class="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-surface p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="account-type" class="text-lg">Cargando cuenta…</h2>
+          <div id="account-status"></div>
+        </div>
+        <p id="account-number" class="text-sm text-muted"></p>
+        <p id="account-balance" class="text-3xl font-bold"></p>
+        <button id="toggle-status" type="button" class="cursor-pointer self-start rounded-lg border border-border px-4 py-2 text-sm font-semibold hover:bg-primary" hidden>Bloquear cuenta</button>
+      </section>
+
+      <section aria-labelledby="transactions-title" class="mt-8">
+        <h2 id="transactions-title" class="text-xl">Movimientos</h2>
+        <p id="transactions-empty" class="mt-4 text-muted" hidden>Esta cuenta todavía no tiene movimientos.</p>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-border">
+          <table class="w-full min-w-lg text-left text-sm">
+            <thead class="bg-surface text-muted">
+              <tr>
+                <th scope="col" class="px-4 py-3">Fecha</th>
+                <th scope="col" class="px-4 py-3">Descripción</th>
+                <th scope="col" class="px-4 py-3">Tipo</th>
+                <th scope="col" class="px-4 py-3 text-right">Monto</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-body"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <footer class="bg-primary-950 text-primary-100">

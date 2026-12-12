@@ -1,5 +1,4 @@
 // S1-03 · Responsable: Bryan · Capa de API: usuarios
-// TODO: implementar según la guía (sección 4 · M1 y M6, sección 5 y criterios de la sección 8)
 
 import { get, post, patch } from "./http.js";
 
@@ -25,7 +24,7 @@ import { get, post, patch } from "./http.js";
  * @throws {Error} Si el usuario no existe (404) o no hay conexión con el backend.
  */
 export async function getUserById(id) {
-  throw new Error("TODO S1-03");
+  return await get(`/users/${id}`);
 }
 
 /**
@@ -36,7 +35,10 @@ export async function getUserById(id) {
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function findUserByEmail(email) {
-  throw new Error("TODO S1-03");
+  // URLSearchParams codifica la @ y el + del correo para que lleguen bien al servidor.
+  const params = new URLSearchParams({ email });
+  const users = await get(`/users?${params}`);
+  return users[0] ?? null;
 }
 
 /**
@@ -47,7 +49,9 @@ export async function findUserByEmail(email) {
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function findUserByDocument(documentNumber) {
-  throw new Error("TODO S1-03");
+  const params = new URLSearchParams({ document: documentNumber });
+  const users = await get(`/users?${params}`);
+  return users[0] ?? null;
 }
 
 /**
@@ -58,7 +62,7 @@ export async function findUserByDocument(documentNumber) {
  * @throws {Error} Si el backend rechaza la petición o no hay conexión.
  */
 export async function createUser(data) {
-  throw new Error("TODO S1-03");
+  return await post("/users", data);
 }
 
 /**
@@ -70,5 +74,5 @@ export async function createUser(data) {
  * @throws {Error} Si el usuario no existe (404) o no hay conexión con el backend.
  */
 export async function updateUser(id, changes) {
-  throw new Error("TODO S1-03");
+  return await patch(`/users/${id}`, changes);
 }

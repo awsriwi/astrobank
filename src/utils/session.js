@@ -2,6 +2,8 @@
 // S1-09 · Responsable: Laura · Utilidades: sesión (requireAuth y logout)
 // TODO: implementar según la guía (sección 4 · M1 y criterios de la sección 8.1 · Autenticación)
 
+const SESSION_KEY = "astrobank.session";
+
 /**
  * Lo que se guarda en la sesión: solo el id, el nombre y el rol. Nunca la contraseña.
  * @typedef {Pick<import("../api/users.api.js").User, "id" | "name" | "role">} SessionUser
@@ -16,7 +18,12 @@
  * @throws {Error} Si el navegador no deja escribir en el almacenamiento.
  */
 export function saveSession(user) {
-  throw new Error("TODO S1-08");
+    const sessionData = {
+        id: user.id,
+        name: user.name,
+        role: user.role,
+    };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
 }
 
 /**
@@ -25,7 +32,21 @@ export function saveSession(user) {
  * @returns {SessionUser | null} El usuario en sesión, o null si no hay sesión.
  */
 export function getSession() {
-  throw new Error("TODO S1-08");
+    try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.id || !parsed.name || !parsed.role) return null;
+
+        return {
+            id: parsed.id,
+            name: parsed.name,
+            role: parsed.role,
+        };
+    } catch {
+        return null;
+    }
 }
 
 /**
@@ -34,7 +55,11 @@ export function getSession() {
  * @returns {void}
  */
 export function clearSession() {
-  throw new Error("TODO S1-08");
+    try {
+        localStorage.removeItem(SESSION_KEY);
+    } catch {
+        // No lanza errores según la especificación
+    }
 }
 
 /**
@@ -44,7 +69,7 @@ export function clearSession() {
  * @returns {SessionUser | null} El usuario en sesión, o null si no había (ya redirigió y la página debe terminar).
  */
 export function requireAuth() {
-  throw new Error("TODO S1-09");
+    throw new Error("TODO S1-09");
 }
 
 /**
@@ -54,5 +79,5 @@ export function requireAuth() {
  * @returns {Promise<boolean>} true si cerró la sesión; false si el usuario canceló.
  */
 export async function logout() {
-  throw new Error("TODO S1-09");
+    throw new Error("TODO S1-09");
 }
