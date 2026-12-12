@@ -1,10 +1,35 @@
-// S1-06 · Responsable: Juan M · Página: registro de usuario (pages/register.html)
+// S1-06, S1-07 · Responsable: Juan M · Página: registro de usuario (pages/register.html)
 
+import Swal from "sweetalert2";
 import { register } from "../services/auth.service.js";
 import { validateRegisterData } from "../utils/validators.js";
-import { showSuccess, showError } from "../utils/alerts.js";
+import { showSuccess, showError, showWarning } from "../utils/alerts.js";
 
 const FIELDS = ["name", "document", "birthDate", "email", "phone", "password", "confirmPassword"];
+
+async function notifySuccess(title, text) {
+  try {
+    await showSuccess(title, text);
+  } catch {
+    await Swal.fire({ icon: "success", title, text });
+  }
+}
+
+async function notifyError(title, text) {
+  try {
+    await showError(title, text);
+  } catch {
+    await Swal.fire({ icon: "error", title, text });
+  }
+}
+
+async function notifyWarning(title, text) {
+  try {
+    await showWarning(title, text);
+  } catch {
+    await Swal.fire({ icon: "warning", title, text });
+  }
+}
 
 function clearFieldErrors() {
   for (const field of FIELDS) {
@@ -49,6 +74,15 @@ export async function initRegisterPage() {
 
   if (!form || !submitBtn) return;
 
+  const birthDateInput = document.getElementById("birthDate");
+  if (birthDateInput) {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    birthDateInput.max = `${yyyy}-${mm}-${dd}`;
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearFieldErrors();
@@ -82,22 +116,25 @@ export async function initRegisterPage() {
         password: formData.password,
       });
 
-      await showSuccess(
+      await notifySuccess(
         "¡Cuenta creada con éxito!",
         "Ya puedes iniciar sesión con tu correo y contraseña."
       );
       window.location.href = "/pages/login.html";
     } catch (error) {
-      if (error.code === "EMAIL_EXISTS") {
+      if (error.code === "UNDERAGE") {
+        showFieldErrors({ birthDate: "Debes ser mayor de 18 años para registrarte." });
+        await notifyWarning("Registro solo para mayores de edad", error.message);
+      } else if (error.code === "EMAIL_EXISTS") {
         showFieldErrors({ email: error.message });
-        await showError("Correo ya registrado", error.message);
+        await notifyError("Correo ya registrado", error.message);
       } else if (error.code === "DOCUMENT_EXISTS") {
         showFieldErrors({ document: error.message });
-        await showError("Documento ya registrado", error.message);
+        await notifyError("Documento ya registrado", error.message);
       } else if (error.code === "INVALID_DATA" && error.details) {
         showFieldErrors(error.details);
       } else {
-        await showError(
+        await notifyError(
           "No se pudo completar el registro",
           "Verifica que el servidor esté encendido e inténtalo de nuevo."
         );

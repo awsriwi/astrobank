@@ -2,7 +2,7 @@
 // S1-08 · Responsable: David · Servicio de autenticación: inicio de sesión
 
 import { findUserByEmail, findUserByDocument, createUser } from "../api/users.api.js";
-import { validateRegisterData } from "../utils/validators.js";
+import { validateRegisterData, isAdult } from "../utils/validators.js";
 
 function createAuthError(code, message, details) {
   const error = new Error(message);
@@ -17,7 +17,12 @@ export async function register(data) {
     throw createAuthError("INVALID_DATA", "Revisa los campos del formulario.", errors);
   }
 
-  // TODO S1-07: validar fecha válida/no futura y mayoría de edad con isAdult()
+  if (!isAdult(data.birthDate)) {
+    throw createAuthError(
+      "UNDERAGE",
+      "Debes tener al menos 18 años cumplidos para abrir una cuenta digital. Acércate a una oficina de AstroBank con tu representante legal."
+    );
+  }
 
   const normalizedEmail = data.email.trim().toLowerCase();
   const normalizedDocument = data.document.trim();

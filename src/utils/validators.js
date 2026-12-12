@@ -1,4 +1,5 @@
 // S1-06 · Responsable: Juan M · Utilidades: validaciones de formularios
+import { parseLocalDate, calcAge } from "./dates.js";
 
 /**
  * Valida el formato de un correo.
@@ -52,7 +53,14 @@ export function isValidPassword(password) {
  * @returns {boolean}
  */
 export function isValidBirthDate(birthDate) {
-  throw new Error("TODO S1-07");
+  try {
+    const birth = parseLocalDate(birthDate);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return birth <= today;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -63,7 +71,11 @@ export function isValidBirthDate(birthDate) {
  * @returns {boolean}
  */
 export function isAdult(birthDate, today = new Date()) {
-  throw new Error("TODO S1-07");
+  try {
+    return calcAge(birthDate, today) >= 18;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -86,6 +98,8 @@ export function validateRegisterData(data) {
 
   if (!data?.birthDate) {
     errors.birthDate = "La fecha de nacimiento es obligatoria.";
+  } else if (!isValidBirthDate(data.birthDate)) {
+    errors.birthDate = "Ingresa una fecha de nacimiento válida y que no sea futura.";
   }
 
   if (!isValidEmail(data?.email)) {
