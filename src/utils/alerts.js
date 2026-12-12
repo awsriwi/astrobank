@@ -55,12 +55,12 @@ const alertConfig = {
 
     /*contenedor de botones*/
     actions: gap-3
-  }
+  },
 
   /*ANIMACIONES*/
   showClass: {
     popup:"animate__animated animate__fadeInUp animate__faster"
-  }
+  },
 
   hideClass: {
     popup: "animate__animated animate__fadeOutDown animate__faster"
