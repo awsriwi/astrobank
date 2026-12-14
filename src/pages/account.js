@@ -63,7 +63,7 @@ export async function toggleAccountStatus(account) {
             cancelText: "Cancelar",
         });
     } catch (err) {
-        if (err?.message?.includes("TODO")) {
+        if (err ? .message ? .includes("TODO")) {
             const result = await Swal.fire({
                 icon: "warning",
                 title: actionLabel,
