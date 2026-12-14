@@ -27,10 +27,11 @@ export async function initDashboardPage() {
   });
   
   /*Saludo con nombre*/
-  const welcomeMessage =
-        document.getElementById("welcome-message");
+  const saludoMensaje = document.getElementById("saludo-mensaje");
   const firstName = user.name.trim().split(" ")[0];
-  welcomeMessage.textContent = `Hola, ${firstName}.`;
+  if (saludoMensaje) {
+    saludoMensaje.textContent = `Hola, ${firstName}.`;
+  }
 }
 
 initDashboardPage();
