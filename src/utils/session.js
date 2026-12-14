@@ -64,15 +64,13 @@ export function clearSession() {
 }
 
 
-
 /*PROTECCIÓN DE RUTAS*/
 export function requireAuth() {
     const user = getSession();
 
     /*verificar sesión activa*/
-    console.log("Usuario en sesión:", user);
     if (!user) {
-        location.replace("/pages/login.html");
+        location.replace("login.html");
         return null;
     }
     return user;

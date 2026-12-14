@@ -25,6 +25,13 @@ export async function initDashboardPage() {
     activePage: "dashboard",
     user
   });
+  
+  /*Saludo con nombre*/
+  const saludoMensaje = document.getElementById("saludo-mensaje");
+  const firstName = user.name.trim().split(" ")[0];
+  if (saludoMensaje) {
+    saludoMensaje.textContent = `Hola, ${firstName}.`;
+  }
 }
 
 initDashboardPage();

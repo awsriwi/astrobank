@@ -31,7 +31,7 @@
 
     <section id="balance" class="bg-surface border border-border
                         rounded-xl p-6 md:p-8 space-y-4">
-      <p class="text-muted text-sm">Saldo siponibe</p>
+      <p class="text-muted text-sm">Saldo disponibe</p>
 
       <!-- Balance en js apartado de Bryan-->
       <p id="total-balance" class="font-display font-bold tabular-nums
@@ -90,9 +90,78 @@
           </a>
         </article>
 
-        
+        <article id="retirar">
+          <a href="operations.html?type=withdrawal" class="bg-surface border border-border
+                          rounded-lg p-4 flex flex-col
+                          items-center gap-3
+                          hover:bg-primary transition">
+            <svg class="w-7 h-7 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M12 3v12M7 10l5 5 5-5
+                                 M4 17v4h16v-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-sm">Retirar</span>
+          </a>
+        </article>
+
+        <article id="preaporbado">
+          <a href="" class="bg-light border border-border
+                          rounded-lg p-4 flex flex-col
+                          items-center gap-3
+                          hover:bg-primary transition">
+
+            <svg class="w-7 h-7 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <span class="text-sm text-accent">Preaprobado</span>
+          </a>
+        </article>
       </div>
     </section>
+
+    <section id="transacciones" class="bg-light text-text-dark
+                        rounded-xl p-4 md:p-6 space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-lg md:text-2xl">Últimos movimientos </h2>
+        <a href="history.html" class="text-secondary text-sm hover:underline">
+          Ver todos →</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">Últimos cinco movimientos bancarios</caption>
+          <thead class="border-b border-accent">
+            <tr>
+              <th scope="col" class="p-3">
+                Fecha
+              </th>
+              <th scope="col" class="p-3">
+                Descripción
+              </th>
+              <th scope="col" class="p-3">
+                Tipo
+              </th>
+              <th scope="col" class="p-3 text-right">
+                Monto
+              </th>
+            </tr>
+          </thead>
+
+          <!-- Movimientos con js -->
+
+          <tbody id="transactions-container">
+            <tr>
+              <td colspan="4" class="p-6 text-center
+                                       text-secondary">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
 
 
 
