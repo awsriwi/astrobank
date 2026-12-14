@@ -11,7 +11,7 @@
  * @throws {Error} Si falta algún dato de la cuenta (type, number, balance o status).
  */
 export function createAccountCard(account) {
-  throw new Error("TODO S2-02, S2-03");
+    throw new Error("TODO S2-02, S2-03");
 }
 
 /**
@@ -22,5 +22,17 @@ export function createAccountCard(account) {
  * @throws {Error} Si el estado no es "active" ni "blocked".
  */
 export function createStatusBadge(status) {
-  throw new Error("TODO S2-04");
+    if (status !== "active" && status !== "blocked") {
+        throw new Error(`Estado de cuenta inválido: ${status}`);
+    }
+
+    const badge = document.createElement("span");
+    const isActive = status === "active";
+
+    badge.textContent = isActive ? "Activa" : "Bloqueada";
+    badge.className = isActive ?
+        "inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800" :
+        "inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800";
+
+    return badge;
 }
