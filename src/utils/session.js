@@ -1,6 +1,7 @@
 // S1-08 · Responsable: David · Utilidades: sesión (guardar, leer y borrar)
 // S1-09 · Responsable: Laura · Utilidades: sesión (requireAuth y logout)
 // TODO: implementar según la guía (sección 4 · M1 y criterios de la sección 8.1 · Autenticación)
+import { confirmAction } from "./alerts.js";
 
 const SESSION_KEY = "astrobank.session";
 
@@ -80,4 +81,39 @@ export function requireAuth() {
  */
 export async function logout() {
     throw new Error("TODO S1-09");
+}
+
+/*PROTECCIÓN DE RUTAS*/
+export function requireAuth() {
+    const user = getSession();
+
+    /*verificar sesión activa*/
+    if (!user) {
+        location.replace("login.html");
+        return null;
+    }
+    return user;
+}
+
+/* CERRAR SESIÓN*/
+export async function logout() {
+    const confirmed = await confirmAction({
+
+        title: "¿Cerrar sesión?",
+
+        html: "Tendrás que iniciar sesión nuevamente para acceder a tus cuentas.",
+
+        confirmText: "Cerrar sesión",
+
+        cancelText: "Cancelar"
+
+    });
+
+    /*Confirmar la cerrada de sesión*/
+    if (!confirmed) return false;
+
+    /*Si se confirma el cierre de sesión*/
+    clearSession();
+    location.replace("login.html");
+    return true;
 }
