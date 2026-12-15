@@ -1,5 +1,4 @@
 // S1-03 · Responsable: Bryan · Capa de API: movimientos
-// TODO: implementar según la guía (sección 4 · M2, M4 y M5, sección 5 y criterios de la sección 8)
 
 import { get, post } from "./http.js";
 
@@ -25,6 +24,25 @@ import { get, post } from "./http.js";
  */
 
 /**
+ * Arma los filtros de JSON Server: un accountId por cuenta, orden por fecha y límite opcional.
+ * Ej.: [1, 2] y { limit: 5 } → "accountId=1&accountId=2&_sort=date&_order=desc&_limit=5".
+ *
+ * @param {number[]} accountIds
+ * @param {TransactionQuery} query
+ * @returns {URLSearchParams}
+ */
+function buildTransactionParams(accountIds, query) {
+  const params = new URLSearchParams();
+  accountIds.forEach((id) => params.append("accountId", id));
+  params.set("_sort", "date");
+  params.set("_order", query.order ?? "desc");
+  if (query.limit !== undefined) {
+    params.set("_limit", query.limit);
+  }
+  return params;
+}
+
+/**
  * Trae los movimientos de una cuenta (detalle de cuenta).
  *
  * @param {number} accountId
@@ -33,7 +51,8 @@ import { get, post } from "./http.js";
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function getTransactionsByAccount(accountId, query = {}) {
-  throw new Error("TODO S1-03");
+  const params = buildTransactionParams([accountId], query);
+  return await get(`/transactions?${params}`);
 }
 
 /**
@@ -45,7 +64,12 @@ export async function getTransactionsByAccount(accountId, query = {}) {
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function getTransactionsByAccounts(accountIds, query = {}) {
-  throw new Error("TODO S1-03");
+  // Sin cuentas no se pide nada: GET /transactions sin filtro traería los movimientos de todos los usuarios.
+  if (accountIds.length === 0) {
+    return [];
+  }
+  const params = buildTransactionParams(accountIds, query);
+  return await get(`/transactions?${params}`);
 }
 
 /**
@@ -56,5 +80,5 @@ export async function getTransactionsByAccounts(accountIds, query = {}) {
  * @throws {Error} Si el backend rechaza la petición o no hay conexión.
  */
 export async function createTransaction(data) {
-  throw new Error("TODO S1-03");
+  return await post("/transactions", data);
 }

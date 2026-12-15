@@ -1,5 +1,3 @@
-// S1-10, S2-01 · Responsable: Laura · Página: inicio o dashboard (pages/dashboard.html)
-// TODO: implementar según la guía (sección 4 · M2 y criterios de la sección 8.1 · Dashboard y cuentas)
 
 /**
  * Arranca pages/dashboard.html. Cuando esté implementada, se llama al final de este archivo.
@@ -13,9 +11,27 @@
  * Errores que maneja con try/catch y alerts.js (no los lanza hacia afuera):
  * - Backend sin conexión al cargar cuentas o movimientos.
  * - Usuario sin cuentas: estado vacío con invitación a abrir una.
- *
- * @returns {Promise<void>}
  */
+
+import { renderLayout } from "../components/layout.js";
+import { requireAuth } from "../utils/session.js";
+
 export async function initDashboardPage() {
-  throw new Error("TODO S1-10, S2-01");
+  const user = requireAuth();
+
+  if (!user) return;
+
+  renderLayout({
+    activePage: "dashboard",
+    user
+  });
+  
+  /*Saludo con nombre*/
+  const saludoMensaje = document.getElementById("saludo-mensaje");
+  const firstName = user.name.trim().split(" ")[0];
+  if (saludoMensaje) {
+    saludoMensaje.textContent = `Hola, ${firstName}.`;
+  }
 }
+
+initDashboardPage();

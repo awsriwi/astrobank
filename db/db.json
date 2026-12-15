@@ -1,39 +1,441 @@
 {
-  "users": [
-    {
-      "id": 1,
-      "name": "Mariana Ortiz",
-      "document": "1000000001",
-      "birthDate": "1998-05-14",
-      "email": "mariana@correo.com",
-      "phone": "3000000000",
-      "password": "Demo1234*",
-      "role": "client",
-      "createdAt": "2026-01-10T10:00:00Z"
-    }
-  ],
-  "accounts": [
-    {
-      "id": 1,
-      "userId": 1,
-      "number": "4001234567",
-      "type": "savings",
-      "balance": 1500000,
-      "status": "active",
-      "createdAt": "2026-01-10T10:05:00Z"
-    }
-  ],
-  "transactions": [
-    {
-      "id": 1,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 1500000,
-      "description": "Depósito inicial",
-      "targetAccount": null,
-      "transferId": null,
-      "balanceAfter": 1500000,
-      "date": "2026-01-10T10:10:00Z"
-    }
-  ]
+    "users": [{
+            "id": 1,
+            "name": "Mariana Ortiz",
+            "document": "1000000001",
+            "birthDate": "1998-05-14",
+            "email": "mariana@correo.com",
+            "phone": "3000000001",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-10T10:00:00Z"
+        },
+        {
+            "id": 2,
+            "name": "David Restrepo",
+            "document": "1000000002",
+            "birthDate": "1999-08-22",
+            "email": "david@correo.com",
+            "phone": "3000000002",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-12T11:00:00Z"
+        },
+        {
+            "id": 3,
+            "name": "Camila Gómez",
+            "document": "1000000003",
+            "birthDate": "1997-02-19",
+            "email": "camila@correo.com",
+            "phone": "3000000003",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-15T09:30:00Z"
+        },
+        {
+            "id": 4,
+            "name": "Andrés Mejía",
+            "document": "1000000004",
+            "birthDate": "1995-11-03",
+            "email": "andres@correo.com",
+            "phone": "3000000004",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-18T14:20:00Z"
+        },
+        {
+            "id": 5,
+            "name": "Valentina Ríos",
+            "document": "1000000005",
+            "birthDate": "2001-04-27",
+            "email": "valentina@correo.com",
+            "phone": "3000000005",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-20T16:45:00Z"
+        },
+        {
+            "id": 6,
+            "name": "Sebastián Castro",
+            "document": "1000000006",
+            "birthDate": "1996-09-10",
+            "email": "sebastian@correo.com",
+            "phone": "3000000006",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-22T08:15:00Z"
+        },
+        {
+            "id": 7,
+            "name": "Sofía Herrera",
+            "document": "1000000007",
+            "birthDate": "2000-12-01",
+            "email": "sofia@correo.com",
+            "phone": "3000000007",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-25T13:10:00Z"
+        },
+        {
+            "id": 8,
+            "name": "Mateo Vargas",
+            "document": "1000000008",
+            "birthDate": "1994-07-18",
+            "email": "mateo@correo.com",
+            "phone": "3000000008",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-01-28T17:00:00Z"
+        },
+        {
+            "id": 9,
+            "name": "Isabella Salazar",
+            "document": "1000000009",
+            "birthDate": "2002-03-09",
+            "email": "isabella@correo.com",
+            "phone": "3000000009",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-02-01T10:40:00Z"
+        },
+        {
+            "id": 10,
+            "name": "Juan Pablo Pérez",
+            "document": "1000000010",
+            "birthDate": "1993-06-25",
+            "email": "juanpablo@correo.com",
+            "phone": "3000000010",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-02-03T12:00:00Z"
+        },
+        {
+            "id": 11,
+            "name": "Daniela Cardona",
+            "document": "1000000011",
+            "birthDate": "1999-10-30",
+            "email": "daniela@correo.com",
+            "phone": "3000000011",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-02-05T15:30:00Z"
+        },
+        {
+            "id": 12,
+            "name": "Santiago Muñoz",
+            "document": "1000000012",
+            "birthDate": "1997-01-12",
+            "email": "santiago@correo.com",
+            "phone": "3000000012",
+            "password": "Demo1234*",
+            "role": "client",
+            "createdAt": "2026-02-08T09:00:00Z"
+        },
+        {
+            "id": 13,
+            "name": "Lucía Morales",
+            "document": "1000000013",
+            "birthDate": "2000-08-05",
+            "email": "lucia@correo.com",
+            "phone": "3000000013",
+            "password": "Demo1234*",
+            "role": "admin",
+            "createdAt": "2026-02-10T11:20:00Z"
+        }
+    ],
+    "accounts": [{
+            "id": 1,
+            "userId": 1,
+            "number": "4001234567",
+            "type": "savings",
+            "balance": 1500000,
+            "status": "active",
+            "createdAt": "2026-01-10T10:05:00Z"
+        },
+        {
+            "id": 2,
+            "userId": 2,
+            "number": "4001234568",
+            "type": "savings",
+            "balance": 2300000,
+            "status": "active",
+            "createdAt": "2026-01-12T11:05:00Z"
+        },
+        {
+            "id": 3,
+            "userId": 3,
+            "number": "4001234569",
+            "type": "checking",
+            "balance": 850000,
+            "status": "active",
+            "createdAt": "2026-01-15T09:35:00Z"
+        },
+        {
+            "id": 4,
+            "userId": 4,
+            "number": "4001234570",
+            "type": "savings",
+            "balance": 3200000,
+            "status": "active",
+            "createdAt": "2026-01-18T14:25:00Z"
+        },
+        {
+            "id": 5,
+            "userId": 5,
+            "number": "4001234571",
+            "type": "savings",
+            "balance": 450000,
+            "status": "active",
+            "createdAt": "2026-01-20T16:50:00Z"
+        },
+        {
+            "id": 6,
+            "userId": 6,
+            "number": "4001234572",
+            "type": "checking",
+            "balance": 1900000,
+            "status": "active",
+            "createdAt": "2026-01-22T08:20:00Z"
+        },
+        {
+            "id": 7,
+            "userId": 7,
+            "number": "4001234573",
+            "type": "savings",
+            "balance": 720000,
+            "status": "active",
+            "createdAt": "2026-01-25T13:15:00Z"
+        },
+        {
+            "id": 8,
+            "userId": 8,
+            "number": "4001234574",
+            "type": "savings",
+            "balance": 5400000,
+            "status": "active",
+            "createdAt": "2026-01-28T17:05:00Z"
+        },
+        {
+            "id": 9,
+            "userId": 9,
+            "number": "4001234575",
+            "type": "savings",
+            "balance": 310000,
+            "status": "active",
+            "createdAt": "2026-02-01T10:45:00Z"
+        },
+        {
+            "id": 10,
+            "userId": 10,
+            "number": "4001234576",
+            "type": "checking",
+            "balance": 4100000,
+            "status": "active",
+            "createdAt": "2026-02-03T12:05:00Z"
+        },
+        {
+            "id": 11,
+            "userId": 11,
+            "number": "4001234577",
+            "type": "savings",
+            "balance": 980000,
+            "status": "inactive",
+            "createdAt": "2026-02-05T15:35:00Z"
+        },
+        {
+            "id": 12,
+            "userId": 12,
+            "number": "4001234578",
+            "type": "savings",
+            "balance": 1650000,
+            "status": "active",
+            "createdAt": "2026-02-08T09:05:00Z"
+        },
+        {
+            "id": 13,
+            "userId": 13,
+            "number": "4001234579",
+            "type": "checking",
+            "balance": 10000000,
+            "status": "active",
+            "createdAt": "2026-02-10T11:25:00Z"
+        }
+    ],
+    "transactions": [{
+            "id": 1,
+            "accountId": 1,
+            "type": "deposit",
+            "amount": 1500000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 1500000,
+            "date": "2026-01-10T10:10:00Z"
+        },
+        {
+            "id": 2,
+            "accountId": 2,
+            "type": "deposit",
+            "amount": 2500000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 2500000,
+            "date": "2026-01-12T11:10:00Z"
+        },
+        {
+            "id": 3,
+            "accountId": 3,
+            "type": "deposit",
+            "amount": 650000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 650000,
+            "date": "2026-01-15T09:40:00Z"
+        },
+        {
+            "id": 4,
+            "accountId": 2,
+            "type": "transfer_out",
+            "amount": 200000,
+            "description": "Transferencia a Camila Gómez",
+            "targetAccount": "4001234569",
+            "transferId": "TRF-001",
+            "balanceAfter": 2300000,
+            "date": "2026-01-16T15:00:00Z"
+        },
+        {
+            "id": 5,
+            "accountId": 3,
+            "type": "transfer_in",
+            "amount": 200000,
+            "description": "Transferencia de David Restrepo",
+            "targetAccount": "4001234568",
+            "transferId": "TRF-001",
+            "balanceAfter": 850000,
+            "date": "2026-01-16T15:00:00Z"
+        },
+        {
+            "id": 6,
+            "accountId": 4,
+            "type": "deposit",
+            "amount": 3200000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 3200000,
+            "date": "2026-01-18T14:30:00Z"
+        },
+        {
+            "id": 7,
+            "accountId": 5,
+            "type": "deposit",
+            "amount": 500000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 500000,
+            "date": "2026-01-20T16:55:00Z"
+        },
+        {
+            "id": 8,
+            "accountId": 5,
+            "type": "withdrawal",
+            "amount": 50000,
+            "description": "Retiro en cajero",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 450000,
+            "date": "2026-01-21T10:15:00Z"
+        },
+        {
+            "id": 9,
+            "accountId": 6,
+            "type": "deposit",
+            "amount": 1900000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 1900000,
+            "date": "2026-01-22T08:25:00Z"
+        },
+        {
+            "id": 10,
+            "accountId": 7,
+            "type": "deposit",
+            "amount": 720000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 720000,
+            "date": "2026-01-25T13:20:00Z"
+        },
+        {
+            "id": 11,
+            "accountId": 8,
+            "type": "deposit",
+            "amount": 5400000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 5400000,
+            "date": "2026-01-28T17:10:00Z"
+        },
+        {
+            "id": 12,
+            "accountId": 9,
+            "type": "deposit",
+            "amount": 310000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 310000,
+            "date": "2026-02-01T10:50:00Z"
+        },
+        {
+            "id": 13,
+            "accountId": 10,
+            "type": "deposit",
+            "amount": 4100000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 4100000,
+            "date": "2026-02-03T12:10:00Z"
+        },
+        {
+            "id": 14,
+            "accountId": 11,
+            "type": "deposit",
+            "amount": 980000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 980000,
+            "date": "2026-02-05T15:40:00Z"
+        },
+        {
+            "id": 15,
+            "accountId": 12,
+            "type": "deposit",
+            "amount": 1650000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 1650000,
+            "date": "2026-02-08T09:10:00Z"
+        },
+        {
+            "id": 16,
+            "accountId": 13,
+            "type": "deposit",
+            "amount": 10000000,
+            "description": "Depósito inicial",
+            "targetAccount": null,
+            "transferId": null,
+            "balanceAfter": 10000000,
+            "date": "2026-02-10T11:30:00Z"
+        }
+    ]
 }

@@ -1,6 +1,5 @@
-// S1-06, S1-07 · Responsable: Juan M · Utilidades: validaciones de formularios
-// TODO: implementar según la guía (sección 4 · M1 y M6 y criterios de la sección 8.1 · Autenticación)
-// Ninguna función lanza errores: devuelven false (o el mensaje del campo) cuando algo no es válido.
+// S1-06 · Responsable: Juan M · Utilidades: validaciones de formularios
+import { parseLocalDate, calcAge } from "./dates.js";
 
 /**
  * Valida el formato de un correo.
@@ -9,38 +8,42 @@
  * @returns {boolean}
  */
 export function isValidEmail(email) {
-  throw new Error("TODO S1-06");
+  if (typeof email !== "string") return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
 /**
- * Valida un número de documento: solo dígitos y la longitud que defina el equipo.
+ * Valida un número de documento: solo dígitos, entre 6 y 12 caracteres.
  *
  * @param {string} documentNumber
  * @returns {boolean}
  */
 export function isValidDocument(documentNumber) {
-  throw new Error("TODO S1-06");
+  if (typeof documentNumber !== "string") return false;
+  return /^\d{6,12}$/.test(documentNumber.trim());
 }
 
 /**
- * Valida un teléfono: celular colombiano de 10 dígitos.
+ * Valida un teléfono: celular colombiano de 10 dígitos (empieza por 3).
  *
  * @param {string} phone
  * @returns {boolean}
  */
 export function isValidPhone(phone) {
-  throw new Error("TODO S1-06");
+  if (typeof phone !== "string") return false;
+  return /^3\d{9}$/.test(phone.trim());
 }
 
 /**
- * Valida la contraseña con la regla que defina el equipo (documentarla en el README).
- * Las de la semilla, como "Demo1234*", tienen 8 o más caracteres, mayúscula, minúscula, número y símbolo.
+ * Valida la contraseña: mínimo 8 caracteres, al menos una mayúscula,
+ * una minúscula, un número y un símbolo (coherente con "Demo1234*").
  *
  * @param {string} password
  * @returns {boolean}
  */
 export function isValidPassword(password) {
-  throw new Error("TODO S1-06");
+  if (typeof password !== "string") return false;
+  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/.test(password);
 }
 
 /**
@@ -50,7 +53,14 @@ export function isValidPassword(password) {
  * @returns {boolean}
  */
 export function isValidBirthDate(birthDate) {
-  throw new Error("TODO S1-07");
+  try {
+    const birth = parseLocalDate(birthDate);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return birth <= today;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -61,15 +71,52 @@ export function isValidBirthDate(birthDate) {
  * @returns {boolean}
  */
 export function isAdult(birthDate, today = new Date()) {
-  throw new Error("TODO S1-07");
+  try {
+    return calcAge(birthDate, today) >= 18;
+  } catch {
+    return false;
+  }
 }
 
 /**
- * Valida todos los campos del formulario de registro.
+ * Valida todos los campos del formulario de registro (S1-06).
  *
- * @param {import("../services/auth.service.js").RegisterData} data
+ * @param {import("../services/auth.service.js").RegisterData & { confirmPassword?: string }} data
  * @returns {Record<string, string>} Un mensaje por cada campo con error; objeto vacío si todo es válido.
  */
 export function validateRegisterData(data) {
-  throw new Error("TODO S1-06");
+  const errors = {};
+
+  const name = typeof data?.name === "string" ? data.name.trim() : "";
+  if (name.length < 3) {
+    errors.name = "Ingresa tu nombre completo (mínimo 3 caracteres).";
+  }
+
+  if (!isValidDocument(data?.document)) {
+    errors.document = "Ingresa un documento válido (solo dígitos, entre 6 y 12).";
+  }
+
+  if (!data?.birthDate) {
+    errors.birthDate = "La fecha de nacimiento es obligatoria.";
+  } else if (!isValidBirthDate(data.birthDate)) {
+    errors.birthDate = "Ingresa una fecha de nacimiento válida y que no sea futura.";
+  }
+
+  if (!isValidEmail(data?.email)) {
+    errors.email = "Ingresa un correo electrónico válido.";
+  }
+
+  if (!isValidPhone(data?.phone)) {
+    errors.phone = "Ingresa un celular colombiano de 10 dígitos (ej. 3001234567).";
+  }
+
+  if (!isValidPassword(data?.password)) {
+    errors.password = "Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.";
+  }
+
+  if (data?.confirmPassword !== undefined && data.confirmPassword !== data.password) {
+    errors.confirmPassword = "Las contraseñas no coinciden.";
+  }
+
+  return errors;
 }
