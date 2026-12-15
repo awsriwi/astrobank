@@ -63,25 +63,6 @@ export function clearSession() {
     }
 }
 
-/**
- * Protege una página interna: si no hay sesión, redirige a pages/login.html.
- * Se llama al principio de cada página interna, antes de pedir datos. No lanza errores.
- *
- * @returns {SessionUser | null} El usuario en sesión, o null si no había (ya redirigió y la página debe terminar).
- */
-export function requireAuth() {
-    throw new Error("TODO S1-09");
-}
-
-/**
- * Cierra la sesión con confirmación: pregunta con SweetAlert2 (confirmAction de alerts.js),
- * borra la sesión y redirige al login.
- *
- * @returns {Promise<boolean>} true si cerró la sesión; false si el usuario canceló.
- */
-export async function logout() {
-    throw new Error("TODO S1-09");
-}
 
 /*PROTECCIÓN DE RUTAS*/
 export function requireAuth() {
