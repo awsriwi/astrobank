@@ -10,12 +10,12 @@
   <script type="module" src="/src/pages/history.js"></script>
 </head>
 
-<body class="flex min-h-screen flex-col bg-canvas text-ink">
-  <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
+<body class="flex min-h-screen flex-col bg-bg text-text">
+  <header>
     <nav aria-label="Navegación principal"></nav>
   </header>
 
-  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 space-y-6">
     <section id="welcome" class="space-y-2">
       <span class="text-xs text-muted uppercase tracking-widest">
         Tu actividad financiera
@@ -61,7 +61,7 @@
     </section>
 
     <section id="transactions" class="bg-surface border border-border
-                        rounded-xl overflow-hidden mt-3">
+                        rounded-xl overflow-hidden">
       <div class="p-4 md:p-6 flex items-center justify-between gap-4">
         <div class="space-y-1">
           <h2 class="text-xl md:text-2xl">Tus movimientos</h2>
@@ -102,10 +102,7 @@
 
   </main>
 
-  <footer class="bg-primary-950 text-primary-100">
-    <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son
-      ficticios.</p>
-  </footer>
+  <footer class="bg-primary-950 text-primary-100"></footer>
 </body>
 
 </html>
