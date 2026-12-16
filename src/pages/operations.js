@@ -1,10 +1,10 @@
 // S2-05 a S2-07 · Responsable: Juan M · Página: operaciones (pages/operations.html?type=): base, depósito y retiro
 import { requireAuth } from "../utils/session";
 import { renderLayout } from "../components/layout";
-import { showError } from "../utils/alerts";
+import { showError, confirmAction } from "../utils/alerts";
 import { getAccountsByUser } from "../api/accounts.api.js";
 import { formatCurrency, maskAccountNumber, formatAccountType, escapeHtml, } from "../utils/format.js";
-import { parseAmount } from "../services/operations.service.js";
+import { parseAmount, deposit } from "../services/operations.service.js";
 
 // S2-08 y S2-09 · Responsable: David · Página: operaciones (pages/operations.html?type=): transferencias
 // TODO: implementar según la guía (sección 4 · M4 y criterios de la sección 8.1 · Operaciones)
@@ -147,7 +147,24 @@ export async function initOperationsPage() {
           return;
         }
 
-        // 5. Ocultar formulario y mostrar comprobante (aquí luego conectaremos deposit/withdraw/transfer)
+        // 5. Ejecutar el depósito real en el backend
+        let result = null;
+
+        if (type === "deposit") {
+          result = await deposit({
+            accountId: selectedAccount.id,
+            amount: amount,
+            description: description,
+          });
+        }
+
+        // 6. Armar la línea del nuevo saldo
+        let nuevoSaldoHtml = "";
+        if (result !== null) {
+          nuevoSaldoHtml = `<p><strong>Nuevo saldo:</strong> ${formatCurrency(result.account.balance)}</p>`;
+        }
+
+        // 7. Ocultar formulario y mostrar comprobante
         form.classList.add("hidden");
         receiptSection.classList.remove("hidden");
 
@@ -156,6 +173,7 @@ export async function initOperationsPage() {
           <div class="space-y-2 text-sm text-text">
             <p><span class="text-muted">Tipo:</span> <strong>${escapeHtml(titleEl.textContent)}</strong></p>
             ${resumenHtml}
+            ${nuevoSaldoHtml}
           </div>
           <div class="flex flex-wrap gap-3 pt-2">
             <button
