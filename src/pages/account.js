@@ -1,13 +1,11 @@
 // S2-02 · Responsable: Bryan · Página: detalle de cuenta (pages/account.html?id=)
 // S2-04 · Responsable: David · Bloqueo y desbloqueo de cuentas
-// TODO S2-04: toggleAccountStatus (David)
-
-import { getAccountById } from "../api/accounts.api.js";
+import { getAccountById, updateAccount } from "../api/accounts.api.js";
 import { getTransactionsByAccount } from "../api/transactions.api.js";
 import { createStatusBadge } from "../components/account-card.js";
 import { renderLayout } from "../components/layout.js";
 import { createTransactionRow } from "../components/transaction-row.js";
-import { showError } from "../utils/alerts.js";
+import { confirmAction, showError } from "../utils/alerts.js";
 import { formatAccountType, formatCurrency, maskAccountNumber } from "../utils/format.js";
 import { requireAuth } from "../utils/session.js";
 
@@ -136,7 +134,20 @@ export async function initAccountPage() {
  * @throws {Error} Si falla la petición al backend (initAccountPage lo muestra con alerts.js).
  */
 export async function toggleAccountStatus(account) {
-  throw new Error("TODO S2-04");
+  const isBlocked = account.status === "blocked";
+  const nextStatus = isBlocked ? "active" : "blocked";
+  const confirmed = await confirmAction({
+    title: isBlocked ? "Desbloquear cuenta" : "Bloquear cuenta",
+    html: isBlocked
+      ? "¿Deseas desbloquear la cuenta? Sus operaciones volverán a estar habilitadas."
+      : "¿Deseas bloquear la cuenta? Mientras esté bloqueada no permitirá depósitos, retiros ni transferencias.",
+    confirmText: isBlocked ? "Sí, desbloquear" : "Sí, bloquear",
+    cancelText: "Cancelar",
+  });
+
+  if (!confirmed) return null;
+
+  return await updateAccount(account.id, { status: nextStatus });
 }
 
 initAccountPage();
