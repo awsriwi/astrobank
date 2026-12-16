@@ -34,6 +34,11 @@ const privateLinks = [
     href: "accounts.html"
   },
   {
+    page: "credit",
+    label: "Preaprobado",
+    href: "credit.html"
+  },
+  {
     page: "history",
     label: "Historial",
     href: "history.html"
