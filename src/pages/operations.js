@@ -15,6 +15,7 @@ import {
   deposit,
   withdraw,
   transferBetweenOwnAccounts,
+  transferToThirdParty,
 } from "../services/operations.service.js";
 
 const VALID_TYPES = ["deposit", "withdrawal", "transfer"];
@@ -79,7 +80,7 @@ export async function initOperationsPage() {
     const descriptionInput = document.querySelector("#description-input");
     const receiptSection = document.querySelector("#receipt-section");
 
-    // Selector dinámico para cuentas propias (S2-08)
+    let transferModeSelect = null;
     let ownTargetSelect = null;
 
     if (type === "deposit") {
@@ -91,14 +92,25 @@ export async function initOperationsPage() {
       subtitleEl.textContent = "Retira saldo de una de tus cuentas activas.";
       submitBtn.textContent = "Confirmar retiro";
     } else if (type === "transfer") {
-      titleEl.textContent = "Transferir entre cuentas propias";
-      subtitleEl.textContent = "Mueve dinero de forma inmediata entre tus cuentas AstroBank.";
+      titleEl.textContent = "Transferir dinero";
+      subtitleEl.textContent = "Envía dinero entre tus cuentas propias o a terceros en AstroBank.";
       submitBtn.textContent = "Confirmar transferencia";
 
-      // En S2-08 reemplazamos el campo de texto por el selector de cuentas propias
       destinationGroup.classList.remove("hidden");
-      destinationInput.classList.add("hidden");
-      destinationInput.removeAttribute("required");
+
+      const modeWrapper = document.createElement("div");
+      modeWrapper.className = "mb-4";
+      modeWrapper.innerHTML = `
+        <label for="transfer-mode-select" class="block text-sm font-medium text-text mb-1">
+          Tipo de transferencia
+        </label>
+        <select id="transfer-mode-select" class="${accountSelect.className}">
+          <option value="own">Entre cuentas propias</option>
+          <option value="third_party">A cuenta de terceros</option>
+        </select>
+      `;
+      destinationGroup.parentNode.insertBefore(modeWrapper, destinationGroup);
+      transferModeSelect = modeWrapper.querySelector("#transfer-mode-select");
 
       ownTargetSelect = document.createElement("select");
       ownTargetSelect.id = "own-target-select";
@@ -130,15 +142,33 @@ export async function initOperationsPage() {
         }
       };
 
-      renderOwnTargetOptions();
+      const syncTransferModeUI = () => {
+        const isOwn = transferModeSelect.value === "own";
+        if (isOwn) {
+          ownTargetSelect.classList.remove("hidden");
+          destinationInput.classList.add("hidden");
+          destinationInput.removeAttribute("required");
+          renderOwnTargetOptions();
+        } else {
+          ownTargetSelect.classList.add("hidden");
+          destinationInput.classList.remove("hidden");
+          destinationInput.setAttribute("required", "true");
+        }
+      };
+
+      if (accounts.length < 2) {
+        transferModeSelect.value = "third_party";
+      }
+
+      syncTransferModeUI();
       accountSelect.addEventListener("change", renderOwnTargetOptions);
+      transferModeSelect.addEventListener("change", syncTransferModeUI);
     }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       try {
-        // 1. Validar cuenta origen
         const selectedAccount = accounts.find(
           (cuenta) => String(cuenta.id) === accountSelect.value
         );
@@ -153,47 +183,71 @@ export async function initOperationsPage() {
           return;
         }
 
-        // 2. Validar cuenta destino propia si es transferencia (S2-08)
+        const transferMode = transferModeSelect?.value || "own";
         let targetOwnAccount = null;
+        let targetThirdPartyNumber = "";
+
         if (type === "transfer") {
-          if (accounts.length < 2) {
-            await showError(
-              "Cuentas insuficientes",
-              "Necesitas al menos dos cuentas propias para hacer una transferencia interna."
+          if (transferMode === "own") {
+            if (accounts.length < 2) {
+              await showError(
+                "Cuentas insuficientes",
+                "Necesitas al menos dos cuentas propias para hacer una transferencia interna."
+              );
+              return;
+            }
+
+            targetOwnAccount = accounts.find(
+              (cuenta) => String(cuenta.id) === ownTargetSelect?.value
             );
-            return;
-          }
 
-          targetOwnAccount = accounts.find(
-            (cuenta) => String(cuenta.id) === ownTargetSelect?.value
-          );
+            if (!targetOwnAccount) {
+              await showError("Cuenta destino requerida", "Selecciona una cuenta de destino.");
+              return;
+            }
 
-          if (!targetOwnAccount) {
-            await showError("Cuenta destino requerida", "Selecciona una cuenta de destino.");
-            return;
-          }
-
-          if (targetOwnAccount.status !== "active") {
-            await showError(
-              "Cuenta destino bloqueada",
-              "La cuenta de destino está bloqueada y no puede recibir transferencias."
-            );
-            return;
+            if (targetOwnAccount.status !== "active") {
+              await showError(
+                "Cuenta destino bloqueada",
+                "La cuenta de destino está bloqueada y no puede recibir transferencias."
+              );
+              return;
+            }
+          } else {
+            targetThirdPartyNumber = destinationInput.value.trim();
+            if (!targetThirdPartyNumber) {
+              await showError(
+                "Cuenta destino requerida",
+                "Ingresa el número de la cuenta destino."
+              );
+              return;
+            }
+            if (targetThirdPartyNumber === selectedAccount.number) {
+              await showError(
+                "Cuenta destino inválida",
+                "No puedes transferir a la misma cuenta de origen."
+              );
+              return;
+            }
           }
         }
 
-        // 3. Validar monto y descripción
         const amount = parseAmount(amountInput.value);
         const description = descriptionInput.value.trim();
 
-        // 4. Armar resumen y pedir confirmación
         let resumenHtml = `
           <p><strong>Cuenta origen:</strong> ${formatAccountType(selectedAccount.type)} ${maskAccountNumber(selectedAccount.number)}</p>
           <p><strong>Monto:</strong> ${formatCurrency(amount)}</p>
         `;
 
-        if (type === "transfer" && targetOwnAccount) {
-          resumenHtml += `<p><strong>Cuenta destino:</strong> ${formatAccountType(targetOwnAccount.type)} ${maskAccountNumber(targetOwnAccount.number)}</p>`;
+        if (type === "transfer") {
+          if (transferMode === "own" && targetOwnAccount) {
+            resumenHtml += `<p><strong>Modalidad:</strong> Entre cuentas propias</p>`;
+            resumenHtml += `<p><strong>Cuenta destino:</strong> ${formatAccountType(targetOwnAccount.type)} ${maskAccountNumber(targetOwnAccount.number)}</p>`;
+          } else {
+            resumenHtml += `<p><strong>Modalidad:</strong> A terceros</p>`;
+            resumenHtml += `<p><strong>Cuenta destino:</strong> ${escapeHtml(targetThirdPartyNumber)}</p>`;
+          }
         }
 
         if (description !== "") {
@@ -210,7 +264,6 @@ export async function initOperationsPage() {
           return;
         }
 
-        // 5. Ejecutar operación en backend
         let result = null;
         let nuevoSaldoHtml = "";
 
@@ -229,14 +282,22 @@ export async function initOperationsPage() {
           });
           nuevoSaldoHtml = `<p><strong>Nuevo saldo:</strong> ${formatCurrency(result.account.balance)}</p>`;
         } else if (type === "transfer") {
-          result = await transferBetweenOwnAccounts({
-            fromAccountId: selectedAccount.id,
-            toAccountId: targetOwnAccount.id,
-            amount,
-            description,
-          });
+          if (transferMode === "own") {
+            result = await transferBetweenOwnAccounts({
+              fromAccountId: selectedAccount.id,
+              toAccountId: targetOwnAccount.id,
+              amount,
+              description,
+            });
+          } else {
+            result = await transferToThirdParty({
+              fromAccountId: selectedAccount.id,
+              targetNumber: targetThirdPartyNumber,
+              amount,
+              description,
+            });
+          }
 
-          // Actualizar saldos en memoria sin recargar
           result.accounts.forEach((updated) => {
             const idx = accounts.findIndex((a) => a.id === updated.id);
             if (idx !== -1) accounts[idx] = updated;
@@ -247,11 +308,13 @@ export async function initOperationsPage() {
           nuevoSaldoHtml = `
             <p><strong>Referencia:</strong> ${escapeHtml(txOut.transferId)}</p>
             <p><strong>Nuevo saldo origen:</strong> ${formatCurrency(txOut.balanceAfter)}</p>
-            <p><strong>Nuevo saldo destino:</strong> ${formatCurrency(txIn.balanceAfter)}</p>
           `;
+
+          if (transferMode === "own") {
+            nuevoSaldoHtml += `<p><strong>Nuevo saldo destino:</strong> ${formatCurrency(txIn.balanceAfter)}</p>`;
+          }
         }
 
-        // 6. Ocultar formulario y mostrar comprobante
         form.classList.add("hidden");
         receiptSection.classList.remove("hidden");
 

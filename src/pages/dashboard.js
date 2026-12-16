@@ -1,5 +1,3 @@
-// S1-10, S2-01 · Responsable: Laura · Página: inicio o dashboard (pages/dashboard.html)
-// TODO: implementar según la guía (sección 4 · M2 y criterios de la sección 8.1 · Dashboard y cuentas)
 
 /**
  * Arranca pages/dashboard.html. Cuando esté implementada, se llama al final de este archivo.
@@ -13,9 +11,44 @@
  * Errores que maneja con try/catch y alerts.js (no los lanza hacia afuera):
  * - Backend sin conexión al cargar cuentas o movimientos.
  * - Usuario sin cuentas: estado vacío con invitación a abrir una.
- *
- * @returns {Promise<void>}
  */
-export async function initDashboardPage() {
-  throw new Error("TODO S1-10, S2-01");
+
+import { renderLayout } from "../components/layout.js";
+import { requireAuth } from "../utils/session.js";
+import { getAccountsByUser} from  "../api/accounts.api.js";
+import {formatCurrency} from "../utils/format.js"
+import { showError } from "../utils/alerts.js";
+
+function renderTotalBalance(accounts) {
+  const totalBalance = document.getElementById("total-balance");
+  if (!totalBalance) return;
+  const total = accounts.reduce((suma, account) => suma + account.balance, 0);
+  totalBalance.textContent = formatCurrency(total);
 }
+
+export async function initDashboardPage() {
+  const user = requireAuth();
+
+  if (!user) return;
+
+  renderLayout({
+    activePage: "dashboard",
+    user
+  });
+  
+  /*Saludo con nombre*/
+  const saludoMensaje = document.getElementById("saludo-mensaje");
+  const firstName = user.name.trim().split(" ")[0];
+  if (saludoMensaje) {
+    saludoMensaje.textContent = `Hola, ${firstName}.`;
+  }
+
+  try {
+    const accounts = await getAccountsByUser(user.id);
+    renderTotalBalance(accounts);
+  } catch (error) {
+    await showError("No pudimos cargar tus cuentas", error.message);
+  }
+}
+
+initDashboardPage();

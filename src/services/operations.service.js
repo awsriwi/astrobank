@@ -21,7 +21,31 @@ import { createTransaction } from "../api/transactions.api.js";
  * @throws {Error} Si está vacío, no es numérico, es negativo o es cero.
  */
 export function parseAmount(value) {
-  throw new Error("TODO S2-05");
+  if (value === null || value === undefined) {
+    throw new Error("Campo invalido")
+  }
+  else {
+    const valueNormalizada = String(value).trim()
+    if (valueNormalizada == "") {
+      throw new Error("Ingresa un monto valido")
+
+    }
+    const valueReal = Number(valueNormalizada)
+    if (!Number.isFinite(valueReal)) {
+      throw new Error("El valor ingresado es invalido")
+
+    }
+    else if (valueReal <= 0) {
+      throw new Error("El monto debe ser mayor a 0")
+    }
+    else if (!Number.isInteger(valueReal)) {
+      throw new Error("No se permiten decimales")
+
+    }
+    return valueReal
+  }
+
+
 }
 
 /**
@@ -35,8 +59,47 @@ export function parseAmount(value) {
  * @throws {Error} Si la cuenta no existe o está bloqueada.
  * @throws {Error} Si falla alguna petición al backend.
  */
-export async function deposit({ accountId, amount, description }) {
-  throw new Error("TODO S2-06");
+export async function deposit({ accountId, amount, description = "" }) {
+  // 1. Validar el monto usando tu propia función parseAmount
+  const validAmount = parseAmount(amount);
+
+  // 2. Traer la cuenta actualizada desde JSON Server
+  const account = await getAccountById(accountId);
+
+  // 3. Revisar que la cuenta esté activa
+  if (account.status !== "active") {
+    throw new Error("No puedes depositar en una cuenta bloqueada.");
+  }
+
+  // 4. Sumar el monto al saldo actual y guardarlo en el backend
+  const newBalance = account.balance + validAmount;
+  const updatedAccount = await updateAccount(account.id, {
+    balance: newBalance,
+  });
+
+  // 5. Preparar la descripción (si el usuario no escribió nada, ponemos "Depósito")
+  let finalDescription = description.trim();
+  if (finalDescription === "") {
+    finalDescription = "Depósito";
+  }
+
+  // 6. Registrar el movimiento en la colección transactions
+  const transaction = await createTransaction({
+    accountId: account.id,
+    type: "deposit",
+    amount: validAmount,
+    description: finalDescription,
+    targetAccount: null,
+    transferId: null,
+    balanceAfter: newBalance,
+    date: new Date().toISOString(),
+  });
+
+  // 7. Devolver la cuenta actualizada y el movimiento para el comprobante
+  return {
+    account: updatedAccount,
+    transaction: transaction,
+  };
 }
 
 /**
@@ -51,8 +114,52 @@ export async function deposit({ accountId, amount, description }) {
  * @throws {Error} Si el monto supera el saldo disponible.
  * @throws {Error} Si falla alguna petición al backend.
  */
-export async function withdraw({ accountId, amount, description }) {
-  throw new Error("TODO S2-07");
+export async function withdraw({ accountId, amount, description = "" }) {
+  // 1. Validar el monto con parseAmount
+  const validAmount = parseAmount(amount);
+
+  // 2. Traer la cuenta actualizada desde JSON Server
+  const account = await getAccountById(accountId);
+
+  // 3. Revisar que la cuenta esté activa
+  if (account.status !== "active") {
+    throw new Error("No puedes retirar de una cuenta bloqueada.");
+  }
+
+  // 4. Revisar que el saldo sea suficiente
+  if (validAmount > account.balance) {
+    throw new Error("Saldo insuficiente para realizar el retiro.");
+  }
+
+  // 5. Restar el monto al saldo actual y guardarlo en el backend
+  const newBalance = account.balance - validAmount;
+  const updatedAccount = await updateAccount(account.id, {
+    balance: newBalance,
+  });
+
+  // 6. Preparar la descripción (si está vacía, ponemos "Retiro")
+  let finalDescription = description.trim();
+  if (finalDescription === "") {
+    finalDescription = "Retiro";
+  }
+
+  // 7. Registrar el movimiento en la colección transactions
+  const transaction = await createTransaction({
+    accountId: account.id,
+    type: "withdrawal",
+    amount: validAmount,
+    description: finalDescription,
+    targetAccount: null,
+    transferId: null,
+    balanceAfter: newBalance,
+    date: new Date().toISOString(),
+  });
+
+  // 8. Devolver la cuenta actualizada y el movimiento para el comprobante
+  return {
+    account: updatedAccount,
+    transaction: transaction,
+  };
 }
 
 /**

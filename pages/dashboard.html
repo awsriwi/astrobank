@@ -1,26 +1,175 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AstroBank · Inicio</title>
-    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
-    <link rel="stylesheet" href="/src/styles/main.css" />
-    <script type="module" src="/src/pages/dashboard.js"></script>
-  </head>
-  <body class="flex min-h-screen flex-col bg-canvas text-ink">
-    <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
-      <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
-        <img src="/img/logo.svg" alt="AstroBank" width="160" height="40" />
-        <nav aria-label="Navegación principal">
-          <!-- S1-05 · Laura: layout.js pinta aquí la navegación (cerrar sesión con confirmación: S1-09) -->
-        </nav>
-      </div>
-    </header>
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-      <h1 class="text-3xl font-bold text-primary">Inicio</h1>
-      <!--
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroBank · Inicio</title>
+  <link rel="icon" type="image/svg+xml" href="../public/img/logo.webp" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <script type="module" src="/src/pages/dashboard.js"></script>
+</head>
+
+
+<body class="min-h-screen flex flex-col bg-bg text-text">
+
+  <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
+    <nav aria-label="Navegación principal">
+      <!-- S1-05 · Laura: layout.js pinta aquí la navegación (cerrar sesión con confirmación: S1-09) -->
+    </nav>
+  </header>
+
+  <main class="w-full max-w-6xl mx-auto flex-1
+                 px-4 md:px-8 py-8 space-y-8
+                 bg-[url('/img/astrobank-cards.svg')]
+             bg-no-repeat
+             bg-right
+             bg-size-[550px]">
+
+    <section id="saludo" class="space-y-2">
+      <span class="text-xs text-muted uppercase tracking-widest">Banco digital</span>
+      <h1 id="saludo-mensaje" class="text-3xl md:text-4xl font-bold">Hola, bienvenido</h1>
+    </section>
+
+    <section id="balance" class="bg-surface border border-border rounded-xl
+           p-6 w-90 md:p-8 opacity-80 
+           ">
+
+      <p class="text-muted text-sm"><strong>Saldo Disponible</strong></p>
+      
+      <p id="total-balance" class="font-display font-bold tabular-nums
+                      text-3xl md:text-5xl">
+        —
+      </p>
+      <p class="text-muted text-xs">COP</p>
+      <hr class="border-border">
+    </section>
+
+    <section id="cuentas" class="space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-xl md:text-2xl">Mis cuentas</h2>
+        <a href="accounts.html" class="text-accent text-sm hover:underline">
+          Ver todas →
+        </a>
+      </div>
+
+      <div id="cuentas-contenedor" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Revisar quién tiene esta tarea en js-->
+      </div>
+    </section>
+
+    <section id="accesos-rapidos" class="space-y-4 opacity-80">
+      <h2 class="text-xl md:text-2xl">Accesos rápidos</h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+
+        <article id="trasnferir" >
+          <a href="operations.html?type=transfer" class="bg-surface border border-border
+                          rounded-lg p-4 flex flex-col
+                          items-center gap-3
+                          hover:bg-primary transition shadow-md shadow-info">
+
+            <svg class="w-7 h-7 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-sm">Transferir</span>
+          </a>
+        </article>
+
+        <article id="depositar">
+          <a href="operations.html?type=deposit" class="bg-surface border border-border
+                          rounded-lg p-4 flex flex-col
+                          items-center gap-3
+                          hover:bg-primary transition shadow-md shadow-info">
+
+            <svg class="w-7 h-7 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            </svg>
+            <span class="text-sm">Depositar</span>
+          </a>
+        </article>
+
+        <article id="retirar" >
+          <a href="operations.html?type=withdrawal" class="bg-surface border border-border
+                          rounded-lg p-4 flex flex-col
+                          items-center gap-3
+                          hover:bg-primary transition shadow-md shadow-info">
+            <svg class="w-7 h-7 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M12 3v12M7 10l5 5 5-5
+                                 M4 17v4h16v-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-sm">Retirar</span>
+          </a>
+        </article>
+
+        <article id="preaporbado">
+          <a href="credit.html" class="bg-light border border-border
+                          rounded-lg p-4 flex flex-col
+                          items-center gap-3
+                          hover:bg-primary transition shadow-md shadow-info">
+
+            <svg class="w-7 h-7 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <span class="text-sm text-accent">Preaprobado</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="transacciones" class="bg-light text-text-dark
+                        rounded-xl p-4 md:p-6 space-y-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-lg md:text-2xl">Últimos movimientos </h2>
+        <a href="history.html" class="text-secondary text-sm hover:underline">
+          Ver todos →</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">Últimos cinco movimientos bancarios</caption>
+          <thead class="border-b border-accent">
+            <tr>
+              <th scope="col" class="p-3">
+                Fecha
+              </th>
+              <th scope="col" class="p-3">
+                Descripción
+              </th>
+              <th scope="col" class="p-3">
+                Tipo
+              </th>
+              <th scope="col" class="p-3 text-right">
+                Monto
+              </th>
+            </tr>
+          </thead>
+
+          <!-- Movimientos con js -->
+
+          <tbody id="transactions-container">
+            <tr>
+              <td colspan="4" class="p-6 text-center
+                                       text-secondary">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+    <!--
         Lo que pide la guía para esta vista (sección 4 · M2 y criterios 8.1 · Dashboard y cuentas):
         - Página protegida: sin sesión activa redirige al login.
         - Saludo personalizado con el nombre del usuario.
@@ -31,10 +180,11 @@
         - Solo se muestran las cuentas y los movimientos del usuario autenticado.
         Lógica: src/pages/dashboard.js · S1-10 y S2-01 · Laura
       -->
-    </main>
+  </main>
 
-    <footer class="bg-primary-950 text-primary-100">
-      <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son ficticios.</p>
-    </footer>
-  </body>
+  <footer class="bg-primary-950 text-secondary">
+    <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Todos los datos son ficticios.</p>
+  </footer>
+</body>
+
 </html>
