@@ -15,17 +15,24 @@
  * - Rango de fechas inválido (fecha inicial posterior a la final).
  * - Sin resultados para los filtros: estado vacío.
  *
-
  */
 
 import { requireAuth } from "../utils/session.js";
 import { renderLayout } from "../components/layout.js";
 
 export async function initHistoryPage() {
+
+    /* Protección de rutas */
     const user = requireAuth();
     if (!user) return;
+    /* Generación del layout */
     renderLayout({
         activePage: "history",
         user
     });
-  }
+
+    /* Pendiente: consultar los movimientos del usuario */
+
+}
+
+initHistoryPage();
