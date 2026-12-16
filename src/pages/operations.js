@@ -4,7 +4,7 @@ import { renderLayout } from "../components/layout";
 import { showError, confirmAction } from "../utils/alerts";
 import { getAccountsByUser } from "../api/accounts.api.js";
 import { formatCurrency, maskAccountNumber, formatAccountType, escapeHtml, } from "../utils/format.js";
-import { parseAmount, deposit } from "../services/operations.service.js";
+import { parseAmount, deposit, withdraw } from "../services/operations.service.js";
 
 // S2-08 y S2-09 · Responsable: David · Página: operaciones (pages/operations.html?type=): transferencias
 // TODO: implementar según la guía (sección 4 · M4 y criterios de la sección 8.1 · Operaciones)
@@ -152,6 +152,12 @@ export async function initOperationsPage() {
 
         if (type === "deposit") {
           result = await deposit({
+            accountId: selectedAccount.id,
+            amount: amount,
+            description: description,
+          });
+        } else if (type === "withdrawal") {
+          result = await withdraw({
             accountId: selectedAccount.id,
             amount: amount,
             description: description,
