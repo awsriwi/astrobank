@@ -59,8 +59,47 @@ export function parseAmount(value) {
  * @throws {Error} Si la cuenta no existe o está bloqueada.
  * @throws {Error} Si falla alguna petición al backend.
  */
-export async function deposit({ accountId, amount, description }) {
-  throw new Error("TODO S2-06");
+export async function deposit({ accountId, amount, description = "" }) {
+  // 1. Validar el monto usando tu propia función parseAmount
+  const validAmount = parseAmount(amount);
+
+  // 2. Traer la cuenta actualizada desde JSON Server
+  const account = await getAccountById(accountId);
+
+  // 3. Revisar que la cuenta esté activa
+  if (account.status !== "active") {
+    throw new Error("No puedes depositar en una cuenta bloqueada.");
+  }
+
+  // 4. Sumar el monto al saldo actual y guardarlo en el backend
+  const newBalance = account.balance + validAmount;
+  const updatedAccount = await updateAccount(account.id, {
+    balance: newBalance,
+  });
+
+  // 5. Preparar la descripción (si el usuario no escribió nada, ponemos "Depósito")
+  let finalDescription = description.trim();
+  if (finalDescription === "") {
+    finalDescription = "Depósito";
+  }
+
+  // 6. Registrar el movimiento en la colección transactions
+  const transaction = await createTransaction({
+    accountId: account.id,
+    type: "deposit",
+    amount: validAmount,
+    description: finalDescription,
+    targetAccount: null,
+    transferId: null,
+    balanceAfter: newBalance,
+    date: new Date().toISOString(),
+  });
+
+  // 7. Devolver la cuenta actualizada y el movimiento para el comprobante
+  return {
+    account: updatedAccount,
+    transaction: transaction,
+  };
 }
 
 /**
