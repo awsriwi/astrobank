@@ -60,6 +60,73 @@
       </article>
     </section>
 
+    <section id="filters" class="bg-surface border border-border rounded-xl
+           p-4 md:p-6 space-y-4">
+
+      <form id="filters-form">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2">
+            <svg class="w-6 h-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <path d="M4 7h16M7 12h10M10 17h4" stroke-linecap="round" />
+            </svg>
+            <h2 class="text-base md:text-lg">Filtrar movimientos</h2>
+          </div>
+          <button type="button" id="clear-filters" class="text-accent text-sm hover:text-text
+                       hover:underline transition cursor-pointer">
+            Limpiar filtros
+          </button>
+        </div>
+
+        <fieldset id="filters-fields" disabled class="grid grid-cols-1 sm:grid-cols-2
+                   lg:grid-cols-4 gap-4">
+          <div class="flex flex-col gap-2">
+            <label for="filter-account" class="text-muted text-sm">Cuenta bancaria</label>
+            <select id="filter-account" class="w-full min-w-0 bg-bg border border-border
+                           rounded-sm p-3 text-text text-sm
+                           outline-none focus:border-accent">
+              <option value="">Todas las cuentas</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="filter-type" class="text-muted text-sm">Tipo de movimiento</label>
+            <select id="filter-type" class="w-full min-w-0 bg-bg border border-border
+                           rounded-sm p-3 text-text text-sm
+                           outline-none focus:border-accent">
+              <option value="">Todos los tipos</option>
+              <option value="deposit">Depósito</option>
+              <option value="withdrawal">Retiro</option>
+              <option value="transfer_out">Transferencia enviada</option>
+              <option value="transfer_in">Transferencia recibida</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="filter-from" class="text-muted text-sm">Desde</label>
+            <input type="date" id="filter-from" class="w-full min-w-0 bg-bg border border-border
+                           rounded-sm p-3 text-text text-sm
+                           scheme-dark outline-none
+                           focus:border-accent">
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="filter-to" class="text-muted text-sm">Hasta</label>
+            <input type="date" id="filter-to" class="w-full min-w-0 bg-bg border border-border
+                           rounded-sm p-3 text-text text-sm
+                           scheme-dark outline-none
+                           focus:border-accent">
+          </div>
+        </fieldset>
+
+      </form>
+
+    </section>
+
+
+
+
+
+
     <section id="transactions" class="bg-surface border border-border
                         rounded-xl overflow-hidden">
       <div class="p-4 md:p-6 flex items-center justify-between gap-4">
