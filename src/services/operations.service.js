@@ -21,7 +21,31 @@ import { createTransaction } from "../api/transactions.api.js";
  * @throws {Error} Si está vacío, no es numérico, es negativo o es cero.
  */
 export function parseAmount(value) {
-  throw new Error("TODO S2-05");
+  if (value === null || value === undefined) {
+    throw new Error("Campo invalido")
+  }
+  else {
+    const valueNormalizada = String(value).trim()
+    if (valueNormalizada == "") {
+      throw new Error("Ingresa un monto valido")
+
+    }
+    const valueReal = Number(valueNormalizada)
+    if (!Number.isFinite(valueReal)) {
+      throw new Error("El valor ingresado es invalido")
+
+    }
+    else if (valueReal <= 0) {
+      throw new Error("El monto debe ser mayor a 0")
+    }
+    else if (!Number.isInteger(valueReal)) {
+      throw new Error("No se permiten decimales")
+
+    }
+    return valueReal
+  }
+
+
 }
 
 /**
