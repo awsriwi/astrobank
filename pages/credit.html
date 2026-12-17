@@ -17,49 +17,113 @@
 
   <main class="w-full max-w-6xl mx-auto flex-1 px-4 md:px-8 py-8 space-y-8">
     <section class="space-y-2">
-      <span class="text-xs text-muted uppercase tracking-widest">Evaluación inteligente de riesgo</span>
-      <h1 class="text-3xl md:text-4xl font-bold">Preaprobado y simulador de crédito</h1>
-      <p class="text-sm text-muted max-w-2xl">
-        Consulta tu cupo preaprobado automático o simula un crédito personalizado evaluado por nuestra red neuronal de riesgo crediticio.
-      </p>
+      <h1 class="text-3xl md:text-4xl font-bold">Créditos que tenemos disponibles</h1>
     </section>
 
 
     <section aria-labelledby="preapproval-title" class="bg-surface border border-border rounded-xl p-6 md:p-8 space-y-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="space-y-1">
-          <h2 id="preapproval-title" class="text-xl md:text-2xl">Tu preaprobado Tu preaprobado AstroBank</h2>
+          <h2 id="preapproval-title" class="text-xl md:text-2xl">Mira tu preaprobado</h2>
         </div>
         <span id="preapproval-badge" class="rounded-sm px-3 py-1 text-xs font-semibold bg-primary text-text">
           Evaluando perfil...
         </span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-lg border border-border bg-bg p-4 space-y-1">
-          <p class="text-xs text-muted">Cupo disponible</p>
-          <p id="preapproval-amount" class="font-display text-2xl font-bold tabular-nums">—</p>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+  <!-- Cupo disponible -->
+  <div class="group rounded-lg border border-border bg-surface p-4 space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-xs text-muted">Cupo disponible</p>
+      <div class="bg-primary rounded-lg p-2 shrink-0">
+        <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 10h20" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <p id="preapproval-amount" class="font-display text-2xl font-bold tabular-nums mb-0!">—</p>
+    <!-- Detalle escondido: en pantallas md+ solo aparece al pasar el mouse por la card -->
+    <div class="grid grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr]">
+      <div class="overflow-hidden">
+        <div class="pt-2 transition duration-300 ease-out md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
           <p id="preapproval-amount-note" class="text-xs text-muted">Evaluado con tus movimientos</p>
-        </div>
-
-        <div class="rounded-lg border border-border bg-bg p-4 space-y-1">
-          <p class="text-xs text-muted">Score crediticio</p>
-          <p id="preapproval-score" class="font-display text-2xl font-bold tabular-nums">—</p>
-          <p id="preapproval-risk" class="text-xs text-muted">Escala 300 a 850</p>
-        </div>
-
-        <div class="rounded-lg border border-border bg-bg p-4 space-y-1">
-          <p class="text-xs text-muted">Cuota estimada (24 meses)</p>
-          <p id="preapproval-installment" class="font-display text-2xl font-bold tabular-nums">—</p>
-          <p id="preapproval-rate" class="text-xs text-muted">Tasa EA estimada: —</p>
-        </div>
-
-        <div class="rounded-lg border border-border bg-bg p-4 space-y-1">
-          <p class="text-xs text-muted">Saldo actual en cuentas</p>
-          <p id="preapproval-balance" class="font-display text-2xl font-bold tabular-nums">—</p>
-          <p id="preapproval-disbursed" class="text-xs text-muted">Desembolsado: $ 0</p>
+          <span aria-hidden="true" class="mt-2 block h-1 w-[30px] rounded-full bg-info"></span>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Score crediticio -->
+  <div id="score-card" class="group rounded-lg border border-border bg-surface p-4 space-y-2 transition-colors">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-xs text-muted">Score crediticio</p>
+      <div class="bg-primary rounded-lg p-2 shrink-0">
+        <svg id="score-icon" class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <p id="preapproval-score" class="font-display text-2xl font-bold tabular-nums mb-0!">—</p>
+    <!-- Detalle escondido: en pantallas md+ solo aparece al pasar el mouse por la card -->
+    <div class="grid grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr]">
+      <div class="overflow-hidden">
+        <div class="pt-2 transition duration-300 ease-out md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+          <p id="preapproval-risk" class="text-xs text-muted">Escala 300 a 850</p>
+          <span aria-hidden="true" class="mt-2 block h-1 w-[30px] rounded-full bg-info"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cuota estimada -->
+  <div class="group rounded-lg border border-border bg-surface p-4 space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-xs text-muted">Cuota estimada (24 meses)</p>
+      <div class="bg-primary rounded-lg p-2 shrink-0">
+        <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <p id="preapproval-installment" class="font-display text-2xl font-bold tabular-nums mb-0!">—</p>
+    <!-- Detalle escondido: en pantallas md+ solo aparece al pasar el mouse por la card -->
+    <div class="grid grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr]">
+      <div class="overflow-hidden">
+        <div class="pt-2 transition duration-300 ease-out md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+          <p id="preapproval-rate" class="text-xs text-muted">Tasa EA estimada: —</p>
+          <span aria-hidden="true" class="mt-2 block h-1 w-[30px] rounded-full bg-info"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saldo actual en cuentas -->
+  <div class="group rounded-lg border border-border bg-surface p-4 space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-xs text-muted">Saldo actual en cuentas</p>
+      <div class="bg-primary rounded-lg p-2 shrink-0">
+        <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <p id="preapproval-balance" class="font-display text-2xl font-bold tabular-nums mb-0!">—</p>
+    <!-- Detalle escondido: en pantallas md+ solo aparece al pasar el mouse por la card -->
+    <div class="grid grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr]">
+      <div class="overflow-hidden">
+        <div class="pt-2 transition duration-300 ease-out md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+          <p id="preapproval-disbursed" class="text-xs text-muted">Desembolsado: $ 0</p>
+          <span aria-hidden="true" class="mt-2 block h-1 w-[30px] rounded-full bg-info"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
 
       <p id="preapproval-message" class="text-sm text-muted" hidden></p>
 
@@ -73,10 +137,20 @@
             <option value="">Cargando cuentas...</option>
           </select>
         </div>
-
+        <!-- Al pasar el mouse el texto se va a la izquierda y la flecha crece hasta ocupar todo el botón.
+             group-enabled: la animación solo corre si el botón NO está deshabilitado. -->
         <button id="btn-disburse-preapproval" type="button" disabled
-          class="cursor-pointer rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-text hover:bg-secondary transition disabled:cursor-not-allowed disabled:opacity-50">
-          Aceptar y desembolsar preaprobado
+          class="group relative overflow-hidden cursor-pointer rounded-lg bg-green-500 py-2.5 pl-4 pr-14 font-semibold transition-opacity enabled:hover:opacity-90 enabled:active:opacity-100 disabled:cursor-not-allowed disabled:opacity-60">
+          <span data-btn-label
+            class="block transition-all duration-300 ease-[cubic-bezier(0.31,-0.105,0.43,1.4)] group-enabled:group-hover:-translate-x-full group-enabled:group-hover:opacity-0">
+            Desembolsar Preaprobado
+          </span>
+          <span aria-hidden="true"
+            class="absolute inset-y-0 right-0 flex w-10 items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.31,-0.105,0.43,1.4)] before:absolute before:left-0 before:top-[15%] before:h-[70%] before:w-0.5 before:bg-black/20 before:transition-opacity group-enabled:group-hover:w-full group-enabled:group-hover:before:opacity-0">
+            <svg class="w-5 h-5 transition-transform duration-300 group-enabled:group-hover:scale-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
         </button>
       </div>
     </section>
@@ -162,8 +236,8 @@
 
           <div class="sm:col-span-2 pt-2">
             <button type="submit"
-              class="w-full cursor-pointer rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-text hover:bg-secondary transition">
-              Evaluar Crédito
+              class="w-full cursor-pointer rounded-lg bg-primary px-4 py-2.5 font-semibold hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-60">
+              Evaluar crédito
             </button>
           </div>
         </form>
@@ -227,9 +301,19 @@
               </select>
             </div>
 
+            <!-- Mismo diseño y animación que "Desembolsar Preaprobado", pero a todo el ancho (w-full). -->
             <button id="btn-disburse-simulation" type="button"
-              class="w-full cursor-pointer rounded-lg bg-info px-4 py-2.5 text-sm font-semibold text-text-dark hover:opacity-90 transition disabled:cursor-not-allowed disabled:opacity-50">
-              Aceptar oferta y desembolsar
+              class="group relative w-full overflow-hidden cursor-pointer rounded-lg bg-green-500 py-2.5 pl-4 pr-14 font-semibold transition-opacity enabled:hover:opacity-90 enabled:active:opacity-100 disabled:cursor-not-allowed disabled:opacity-60">
+              <span data-btn-label
+                class="block text-center transition-all duration-300 ease-[cubic-bezier(0.31,-0.105,0.43,1.4)] group-enabled:group-hover:-translate-x-full group-enabled:group-hover:opacity-0">
+                Aceptar oferta y desembolsar
+              </span>
+              <span aria-hidden="true"
+                class="absolute inset-y-0 right-0 flex w-10 items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.31,-0.105,0.43,1.4)] before:absolute before:left-0 before:top-[15%] before:h-[70%] before:w-0.5 before:bg-black/20 before:transition-opacity group-enabled:group-hover:w-full group-enabled:group-hover:before:opacity-0">
+                <svg class="w-5 h-5 transition-transform duration-300 group-enabled:group-hover:scale-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
             </button>
           </div>
         </div>
