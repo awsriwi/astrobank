@@ -1,21 +1,4 @@
 // S2-10 a S2-12 · Responsable: Laura · Página: historial de movimientos (pages/history.html)
-// TODO: implementar según la guía (sección 4 · M5 y criterios de la sección 8.1 · Historial y perfil)
-
-/**
- * Arranca pages/history.html. Cuando esté implementada, se llama al final de este archivo.
- *
- * Qué hace:
- * - Protege la página con requireAuth() y pinta la estructura con renderLayout().
- * - Muestra todos los movimientos del usuario con createTransactionRow().
- * - Filtra por cuenta, tipo y rango de fechas, y los filtros se pueden combinar.
- * - Pagina con un máximo de 10 registros por página.
- *
- * Errores que maneja con try/catch y alerts.js (no los lanza hacia afuera):
- * - Backend sin conexión.
- * - Rango de fechas inválido (fecha inicial posterior a la final).
- * - Sin resultados para los filtros: estado vacío.
- *
- */
 
 import { requireAuth } from "../utils/session.js";
 import { renderLayout } from "../components/layout.js";
@@ -36,8 +19,14 @@ import { showError } from "../utils/alerts.js";
 
 
 /* ALMACENAR TODOS LOS MOVIMIENTOS */
+/*Todos los movimientos consultados desde la API*/
 let allTransactions = [];
-
+/*Movimientos que cumplen los filtros*/
+let filteredTransactions = [];
+/* Página actual */
+let page = 1;
+/* Cantidad de movimientos por página*/
+let pageSize = 10;
 
 /* Filtro de movimientos */
 function filterTransactions() {
@@ -87,56 +76,190 @@ function filterTransactions() {
 
 
     /* Actualizar la tabla */
-    renderTransactions(filteredTransactions);
+    updateTransactions(filteredTransactions);
 }
 
 
-/* Muestra movimeintos y totales */
-function renderTransactions(transactions) {
-    const container = document.getElementById("transactions-container");
-    const transactionsCount = document.getElementById("transactions-count");
-    const incomeElement = document.getElementById("total-income");
-    const expensesElement = document.getElementById("total-expenses");
+/* Generación de los controles de paginación*/
+function renderPagination(totalPages) {
+    /* Seleccionar elementos HTML */
+    const previousButton =
+        document.getElementById("previous-page");
+    const nextButton =
+        document.getElementById("next-page");
+    const pageNumbers =
+        document.getElementById("page-numbers");
+    const pageInfo =
+        document.getElementById("page-info");
 
-    /* Limpiar los movimientos anteriores */
+    /* Desactiva botones en inicio y fin */
+    previousButton.disabled = page === 1;
+    nextButton.disabled = page === totalPages;
+
+    /* Indicador de página*/
+    pageInfo.textContent =
+        `Página ${page} de ${totalPages}`;
+
+    /* ELIMINAR BOTONES NUMERADOS ANTERIORES */
+    pageNumbers.innerHTML = "";
+
+    /* Botón para cada página */
+    for (let i = 1; i <= totalPages; i++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = i;
+        button.className =
+            "w-9 h-9 rounded-sm text-sm transition cursor-pointer";
+
+        /* Diferenciar la página seleccionada */
+        if (i === page) {
+            button.classList.add(
+                "bg-secondary",
+                "text-text"
+            );
+            button.setAttribute("aria-current", "page");
+        } else {
+            button.classList.add(
+                "text-muted",
+                "hover:bg-primary"
+            );
+        }
+
+        /* Navegar a la página seleccionada */
+        button.addEventListener("click", () => {
+            page = i;
+            renderTransactions();
+        });
+
+        /* Agregar botón al contenedor */
+        pageNumbers.appendChild(button);
+    }
+}
+
+/* Muestra movimeintos y totales */
+
+function renderTransactions() {
+    /* Seleccionar elementos HTML */
+    const container =
+        document.getElementById("transactions-container");
+    const transactionsCount =
+        document.getElementById("transactions-count");
+    const incomeElement =
+        document.getElementById("total-income");
+    const expensesElement =
+        document.getElementById("total-expenses");
+
+    /* Total páginas */
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredTransactions.length / pageSize)
+    );
+    /* verificación página válida*/
+    page = Math.min(Math.max(page, 1), totalPages);
+
+    /* posiciones pa´gina */
+    const start = (page - 1) * pageSize;
+    const end = start + pageSize;
+    /* movimientos por página */
+    const pageTransactions =
+        filteredTransactions.slice(start, end);
+
+    /* LIMPIAR TABLA */
     container.innerHTML = "";
 
-    /* Verificar si existen resultados */
-    if (transactions.length === 0) {
+    /* Verificación de movimientos existentes */
+    if (pageTransactions.length === 0) {
+        const message = allTransactions.length === 0
+            ? "No tienes movimientos registrados."
+            : "No hay movimientos con esos filtros.";
         container.innerHTML = `
             <tr>
                 <td colspan="4"
                     class="text-center text-muted py-8">
-                    No hay movimientos con esos filtros.
+                    ${message}
                 </td>
             </tr>
         `;
     } else {
-        /* Crear las filas */
-        transactions.forEach(transaction => {
+        /* Crear las filas de la página actual */
+        pageTransactions.forEach(transaction => {
             const row = createTransactionRow(transaction);
             container.appendChild(row);
         });
     }
 
-    /* Actualizar cantidad de movimientos */
+    /* Actualiza movimientos */
+    const firstMovement =
+        filteredTransactions.length === 0 ? 0 : start + 1;
+    const lastMovement =
+        Math.min(end, filteredTransactions.length);
     transactionsCount.textContent =
-        `${transactions.length} de ${allTransactions.length} movimientos`;
+        `Mostrando ${firstMovement}–${lastMovement} de ${filteredTransactions.length} movimientos`;
 
-    /* Calcular ingresos */
-    const totalIncome = transactions
+    /* Calculo de ingresos */
+    const totalIncome = filteredTransactions
         .filter(transaction => isIncome(transaction.type))
-        .reduce((total, transaction) => total + transaction.amount, 0);
+        .reduce((total, transaction) =>
+            total + transaction.amount, 0);
 
-    /* Calcular egresos */
-    const totalExpenses = transactions
+    /* Calculo de egreso */
+    const totalExpenses = filteredTransactions
         .filter(transaction => !isIncome(transaction.type))
-        .reduce((total, transaction) => total + transaction.amount, 0);
+        .reduce((total, transaction) =>
+            total + transaction.amount, 0);
 
-    /* Actualizar las tarjetas de resumen */
-    incomeElement.textContent = formatCurrency(totalIncome);
-    expensesElement.textContent = formatCurrency(totalExpenses);
+    /* Actualización del resumen*/
+    incomeElement.textContent =
+        formatCurrency(totalIncome);
+    expensesElement.textContent =
+        formatCurrency(totalExpenses);
+
+    /* Actualiza los controles de paginación*/
+    renderPagination(totalPages);
 }
+
+
+/* EVENTOS DE PAGINACIÓN */
+function setupPagination() {
+    const previousButton =
+        document.getElementById("previous-page");
+    const nextButton =
+        document.getElementById("next-page");
+    const pageSizeSelect =
+        document.getElementById("page-size");
+
+    /*Botón anterior */
+    previousButton.addEventListener("click", () => {
+        if (page > 1) {
+            page--;
+            renderTransactions();
+        }
+    });
+
+    /* Botón siguiente */
+    nextButton.addEventListener("click", () => {
+        const totalPages = Math.max(
+            1,
+            Math.ceil(filteredTransactions.length / pageSize)
+        );
+        if (page < totalPages) {
+            page++;
+            renderTransactions();
+        }
+    });
+
+    /* Pestaña que cambia la cantidad de movimientos mostrados */
+    pageSizeSelect.addEventListener("change", () => {
+        // Convertir el valor del select a número
+        pageSize = Number(pageSizeSelect.value);
+        // Regresar a la primera página
+        page = 1;
+        // Actualizar la tabla
+        renderTransactions();
+    });
+    pageSizeSelect.disabled = false;
+}
+
 
 
 export async function initHistoryPage() {
@@ -182,12 +305,11 @@ export async function initHistoryPage() {
         });
 
         /* Mostrar todos los movimientos inicialmente */
-        renderTransactions(allTransactions);
-        if (allTransactions.length === 0) {
-            container.querySelector("td").textContent =
-                "No tienes movimientos registrados.";
-        }
+        updateTransactions(allTransactions);
 
+        /* Inicializar eventos de paginación */
+
+        setupPagination();
         /* Habilitar filtros */
         filtersFields.disabled = false;
         clearFilters.disabled = false;
@@ -203,7 +325,7 @@ export async function initHistoryPage() {
         /* Limpiar filtros */
         clearFilters.addEventListener("click", () => {
             filtersForm.reset();
-            renderTransactions(allTransactions);
+            updateTransactions(allTransactions);
         });
 
     } catch (error) {
@@ -227,6 +349,14 @@ export async function initHistoryPage() {
     }
 }
 
+/*actualización del filtrado de los movimientos*/
+function updateTransactions(transactions) {
+    filteredTransactions = transactions;
+    // Regresar a la primera página
+    page = 1;
+    // Actualizar la tabla
+    renderTransactions();
+}
 
 
 
