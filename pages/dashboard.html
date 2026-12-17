@@ -31,11 +31,11 @@
       <h1 id="saludo-mensaje" class="text-3xl md:text-4xl font-bold">Hola, bienvenido</h1>
     </section>
 
-    <section id="balance" class="bg-surface border border-border rounded-xl
-           p-6 w-90 md:p-8 opacity-80 
+    <section id="balance" class="space-y-3 bg-surface border border-border rounded-xl
+           p-6 min-w-90 max-w-fit md:p-8 opacity-80 shadow-info shadow-2xs
            ">
 
-      <p class="text-muted text-sm"><strong>Saldo Disponible</strong></p>
+      <p class="text-text text-sm"><strong>Saldo Disponible</strong></p>
       
       <p id="total-balance" class="font-display font-bold tabular-nums
                       text-3xl md:text-5xl">
@@ -48,7 +48,8 @@
     <section id="cuentas" class="space-y-4">
       <div class="flex items-center justify-between gap-3">
         <h2 class="text-xl md:text-2xl">Mis cuentas</h2>
-        <a href="accounts.html" class="text-accent text-sm hover:underline">
+        <a href="accounts.html" class="text-text text-sm bg-secondary p-1.5 rounded-2xl shadow-info shadow-2xs
+        hover:underline">
           Ver todas →
         </a>
       </div>
@@ -151,7 +152,11 @@
 
           <!-- Movimientos con js -->
 
-          <tbody id="transactions-container">
+          <tbody id="transactions-container" class="divide-y divide-accent
+              [&_.text-muted]:text-secondary
+              [&_.bg-primary]:text-text
+              [&_.text-success]:text-emerald-700
+              [&_.text-danger]:text-red-700">
             <tr>
               <td colspan="4" class="p-6 text-center
                                        text-secondary">
