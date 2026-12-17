@@ -3,6 +3,7 @@
 
 import { findUserByEmail, findUserByDocument, createUser } from "../api/users.api.js";
 import { validateRegisterData, isAdult } from "../utils/validators.js";
+import { createHash } from "../utils/hash.js";
 
 function createAuthError(code, message, details) {
   const error = new Error(message);
@@ -37,13 +38,15 @@ export async function register(data) {
     throw createAuthError("DOCUMENT_EXISTS", "Ya existe una cuenta registrada con este documento.");
   }
 
+  const hashedPassword = createHash(data.password);
+
   const newUser = {
     name: data.name.trim(),
     document: normalizedDocument,
     birthDate: data.birthDate,
     email: normalizedEmail,
     phone: data.phone.trim(),
-    password: data.password,
+    password: hashedPassword,
     role: "client",
     createdAt: new Date().toISOString(),
   };
@@ -54,7 +57,13 @@ export async function register(data) {
 export async function login(email, password) {
   const user = await findUserByEmail(email.trim().toLowerCase());
 
-  if (!user || user.password !== password) {
+  if (!user) {
+    throw createAuthError("INVALID_CREDENTIALS", "Correo o contraseña incorrectos.");
+  }
+
+  const hashedPassword = createHash(password);
+
+  if (user.password !== hashedPassword && user.password !== password) {
     throw createAuthError("INVALID_CREDENTIALS", "Correo o contraseña incorrectos.");
   }
 
