@@ -1,6 +1,5 @@
 // S2-05 a S2-07 · Responsable: Juan M · Servicio de operaciones: validación de montos, depósito y retiro
 // S2-08 y S2-09 · Responsable: David · Servicio de operaciones: transferencias propias y a terceros
-// TODO: implementar según la guía (sección 4 · M4, nota de la sección 5 y criterios de la sección 8.1 · Operaciones)
 
 import { getAccountById, findAccountByNumber, updateAccount } from "../api/accounts.api.js";
 import { createTransaction } from "../api/transactions.api.js";
@@ -22,30 +21,22 @@ import { createTransaction } from "../api/transactions.api.js";
  */
 export function parseAmount(value) {
   if (value === null || value === undefined) {
-    throw new Error("Campo invalido")
-  }
-  else {
-    const valueNormalizada = String(value).trim()
+    throw new Error("Campo invalido");
+  } else {
+    const valueNormalizada = String(value).trim();
     if (valueNormalizada == "") {
-      throw new Error("Ingresa un monto valido")
-
+      throw new Error("Ingresa un monto valido");
     }
-    const valueReal = Number(valueNormalizada)
+    const valueReal = Number(valueNormalizada);
     if (!Number.isFinite(valueReal)) {
-      throw new Error("El valor ingresado es invalido")
-
+      throw new Error("El valor ingresado es invalido");
+    } else if (valueReal <= 0) {
+      throw new Error("El monto debe ser mayor a 0");
+    } else if (!Number.isInteger(valueReal)) {
+      throw new Error("No se permiten decimales");
     }
-    else if (valueReal <= 0) {
-      throw new Error("El monto debe ser mayor a 0")
-    }
-    else if (!Number.isInteger(valueReal)) {
-      throw new Error("No se permiten decimales")
-
-    }
-    return valueReal
+    return valueReal;
   }
-
-
 }
 
 /**
@@ -282,5 +273,94 @@ export async function transferBetweenOwnAccounts({ fromAccountId, toAccountId, a
  * @throws {Error} Si falla alguna petición al backend.
  */
 export async function transferToThirdParty({ fromAccountId, targetNumber, amount, description }) {
-  throw new Error("TODO S2-09");
+  const cleanNumber = String(targetNumber ?? "").trim();
+
+  if (!fromAccountId) {
+    throw new Error("Seleccionar la cuenta de origen.");
+  }
+  if (!cleanNumber) {
+    throw new Error("Ingresar número de cuenta destino.");
+  }
+
+  const [fromAccount, toAccount] = await Promise.all([
+    getAccountById(Number(fromAccountId)),
+    findAccountByNumber(cleanNumber),
+  ]);
+
+  if (!fromAccount) {
+    throw new Error("Cuenta de origen seleccionada no existe.");
+  }
+  if (!toAccount) {
+    throw new Error(`No existe ninguna cuenta AstroBank con el número "${cleanNumber}".`);
+  }
+  if (fromAccount.id === toAccount.id) {
+    throw new Error("No puedes transferir a terceros hacia tu misma cuenta de origen.");
+  }
+  if (fromAccount.status === "blocked") {
+    throw new Error(`La cuenta origen (${fromAccount.number}) está bloqueada y no puede operar.`);
+  }
+  if (toAccount.status === "blocked") {
+    throw new Error(`La cuenta destino (${toAccount.number}) está bloqueada y no puede recibir transferencias.`);
+  }
+  if (typeof amount !== "number" || Number.isNaN(amount) || amount <= 0) {
+    throw new Error("El monto a transferir debe ser mayor a 0.");
+  }
+  if (amount > fromAccount.balance) {
+    throw new Error("Saldo insuficiente en la cuenta origen.");
+  }
+
+  const transferId = `TRF-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const now = new Date().toISOString();
+  const newFromBalance = fromAccount.balance - amount;
+  const newToBalance = toAccount.balance + amount;
+  const cleanDescription = description?.trim() || "";
+
+  let updatedFrom = null;
+  let updatedTo = null;
+
+  try {
+    updatedFrom = await updateAccount(fromAccount.id, { balance: newFromBalance });
+    updatedTo = await updateAccount(toAccount.id, { balance: newToBalance });
+
+    const txOut = await createTransaction({
+      accountId: fromAccount.id,
+      type: "transfer_out",
+      amount,
+      description: cleanDescription || `Transferencia enviada a ${toAccount.number}`,
+      targetAccount: toAccount.number,
+      transferId,
+      balanceAfter: newFromBalance,
+      date: now,
+    });
+
+    const txIn = await createTransaction({
+      accountId: toAccount.id,
+      type: "transfer_in",
+      amount,
+      description: cleanDescription || `Transferencia recibida de ${fromAccount.number}`,
+      targetAccount: fromAccount.number,
+      transferId,
+      balanceAfter: newToBalance,
+      date: now,
+    });
+
+    return {
+      accounts: [updatedFrom, updatedTo],
+      transactions: [txOut, txIn],
+    };
+  } catch (error) {
+    try {
+      if (updatedFrom) {
+        await updateAccount(fromAccount.id, { balance: fromAccount.balance });
+      }
+      if (updatedTo) {
+        await updateAccount(toAccount.id, { balance: toAccount.balance });
+      }
+    } catch {
+      throw new Error(
+        "Error crítico de conexión: la transferencia quedó a medias y no se pudo revertir automáticamente."
+      );
+    }
+    throw new Error(error.message || "No se pudo completar la transferencia. Los saldos fueron revertidos.");
+  }
 }
