@@ -181,7 +181,88 @@ export async function withdraw({ accountId, amount, description = "" }) {
  * @throws {Error} Si falla alguna petición al backend (ver la nota sobre atomicidad).
  */
 export async function transferBetweenOwnAccounts({ fromAccountId, toAccountId, amount, description }) {
-  throw new Error("TODO S2-08");
+  if (!fromAccountId || !toAccountId) {
+    throw new Error("Debes seleccionar la cuenta de origen y la cuenta de destino.");
+  }
+
+  const [fromAccount, toAccount] = await Promise.all([
+    getAccountById(Number(fromAccountId)),
+    getAccountById(Number(toAccountId)),
+  ]);
+
+  if (!fromAccount || !toAccount) {
+    throw new Error("Una de las cuentas seleccionadas no existe.");
+  }
+  if (fromAccount.id === toAccount.id) {
+    throw new Error("No puedes transferir a la misma cuenta de origen.");
+  }
+  if (fromAccount.status === "blocked") {
+    throw new Error(`La cuenta origen (${fromAccount.number}) está bloqueada y no puede operar.`);
+  }
+  if (toAccount.status === "blocked") {
+    throw new Error(`La cuenta destino (${toAccount.number}) está bloqueada y no puede recibir transferencias.`);
+  }
+  if (typeof amount !== "number" || Number.isNaN(amount) || amount <= 0) {
+    throw new Error("El monto a transferir debe ser mayor a 0.");
+  }
+  if (amount > fromAccount.balance) {
+    throw new Error("Saldo insuficiente en la cuenta origen.");
+  }
+
+  const transferId = `TRF-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const now = new Date().toISOString();
+  const newFromBalance = fromAccount.balance - amount;
+  const newToBalance = toAccount.balance + amount;
+  const cleanDescription = description?.trim() || "";
+
+  let updatedFrom = null;
+  let updatedTo = null;
+
+  try {
+    updatedFrom = await updateAccount(fromAccount.id, { balance: newFromBalance });
+    updatedTo = await updateAccount(toAccount.id, { balance: newToBalance });
+
+    const txOut = await createTransaction({
+      accountId: fromAccount.id,
+      type: "transfer_out",
+      amount,
+      description: cleanDescription || `Transferencia enviada a ${toAccount.number}`,
+      targetAccount: toAccount.number,
+      transferId,
+      balanceAfter: newFromBalance,
+      date: now,
+    });
+
+    const txIn = await createTransaction({
+      accountId: toAccount.id,
+      type: "transfer_in",
+      amount,
+      description: cleanDescription || `Transferencia recibida de ${fromAccount.number}`,
+      targetAccount: fromAccount.number,
+      transferId,
+      balanceAfter: newToBalance,
+      date: now,
+    });
+
+    return {
+      accounts: [updatedFrom, updatedTo],
+      transactions: [txOut, txIn],
+    };
+  } catch (error) {
+    try {
+      if (updatedFrom) {
+        await updateAccount(fromAccount.id, { balance: fromAccount.balance });
+      }
+      if (updatedTo) {
+        await updateAccount(toAccount.id, { balance: toAccount.balance });
+      }
+    } catch {
+      throw new Error(
+        "Error crítico de conexión: la transferencia quedó a medias y no se pudo revertir automáticamente."
+      );
+    }
+    throw new Error(error.message || "No se pudo completar la transferencia. Los saldos fueron revertidos.");
+  }
 }
 
 /**
