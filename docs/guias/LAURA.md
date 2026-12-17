@@ -99,7 +99,7 @@ Los valores actuales son provisionales: cámbialos con libertad.
 
 1. Busca `header`, `nav` y `footer` con `document.querySelector`. Si falta alguno, lanza un error, como dice el JSDoc.
 2. Sin `user` (login y registro), la navegación es pública: "Iniciar sesión" (`login.html`) y "Crear cuenta" (`register.html`).
-3. Con `user`: Inicio (`dashboard.html`), Mis cuentas (`accounts.html`), Historial (`history.html`) y Perfil (`profile.html`), el saludo con el nombre (con `textContent`) y un botón "Cerrar sesión" que llama a `logout()`. Las operaciones se abren desde los accesos rápidos del dashboard.
+3. Con `user`: Inicio (`dashboard.html`), Mis cuentas (`accounts.html`) e Historial (`history.html`), el saludo con el nombre (con `textContent`) y un botón "Cerrar sesión" que llama a `logout()`. Las operaciones se abren desde los accesos rápidos del dashboard.
 4. Marca el enlace de `activePage` con `aria-current="page"` y un estilo distinto.
 5. Piensa primero en el móvil: a 360 px los enlaces no caben en una línea. Usa un botón "Menú" que muestre u oculte la lista (con `aria-expanded`), visible solo en pantallas pequeñas (`md:hidden`), y deja la lista siempre visible desde `md:`.
 6. Llena el `nav` con `replaceChildren()`. Así `renderLayout` se puede llamar dos veces sin duplicar nada: Juan M la vuelve a llamar cuando el usuario cambia su nombre en el perfil.

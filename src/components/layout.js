@@ -42,11 +42,6 @@ const privateLinks = [
     page: "history",
     label: "Historial",
     href: "history.html"
-  },
-  {
-    page: "profile",
-    label: "Perfil",
-    href: "profile.html"
   }
 ];
 
