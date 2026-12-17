@@ -43,6 +43,52 @@ function getToneClasses(tone) {
   return { badge: "bg-danger/15 text-danger border border-danger/40", bar: "bg-danger" };
 }
 
+// Colores de la card de score según el puntaje (escala 300 a 850).
+// El fondo de la card es el color del score suave sobre el oscuro (/15 = 15% de opacidad, como los badges),
+// el número y el ícono llevan el color completo y el borde solo se pinta al pasar el mouse (hover:).
+const SCORE_COLOR_CLASSES = {
+  good: {
+    number: "text-success",
+    icon: "text-success",
+    card: ["bg-success/15", "hover:border-success"],
+  },
+  regular: {
+    number: "text-warning",
+    icon: "text-warning",
+    card: ["bg-warning/15", "hover:border-warning"],
+  },
+  bad: {
+    number: "text-danger",
+    icon: "text-danger",
+    card: ["bg-danger/15", "hover:border-danger"],
+  },
+};
+
+function updateScoreCardColor(score) {
+  const card = document.getElementById("score-card");
+  const scoreText = document.getElementById("preapproval-score");
+  const icon = document.getElementById("score-icon");
+  if (!card || !scoreText || !icon) return;
+
+  // Limpia los colores previos (el puntaje cambia al desembolsar y se vuelve a pintar).
+  const allColors = Object.values(SCORE_COLOR_CLASSES);
+  // bg-surface (gris inicial) se quita: dos colores de fondo a la vez chocan y no se sabe cuál gana.
+  card.classList.remove("bg-surface", ...allColors.flatMap((c) => c.card));
+  scoreText.classList.remove(...allColors.map((c) => c.number));
+  icon.classList.remove("text-accent", ...allColors.map((c) => c.icon));
+
+  let colors = SCORE_COLOR_CLASSES.bad;
+  if (score >= 700) {
+    colors = SCORE_COLOR_CLASSES.good;
+  } else if (score >= 550) {
+    colors = SCORE_COLOR_CLASSES.regular;
+  }
+
+  card.classList.add(...colors.card);
+  scoreText.classList.add(colors.number);
+  icon.classList.add(colors.icon);
+}
+
 function populateAccountSelectors() {
   const activeAccounts = getActiveAccounts();
   const selectors = document.querySelectorAll("[data-credit-account-select]");
@@ -103,6 +149,7 @@ function renderPreapprovalZone(preapproval) {
       : "Requiere mejorar perfil o activar una cuenta";
 
   scoreEl.textContent = `${preapproval.score} / 850`;
+  updateScoreCardColor(preapproval.score);
   riskEl.textContent = `${preapproval.riskBand.label} (PD ${formatPercent(preapproval.pd)})`;
 
   installmentEl.textContent =
@@ -269,9 +316,12 @@ async function handleDisburse(offer, selectElement, triggerButton) {
   if (!confirmed) return;
 
   const isSimulation = triggerButton.id === "btn-disburse-simulation";
-  const originalText = triggerButton.textContent;
+  // Si el botón tiene una etiqueta aparte (el del preaprobado, con la flecha animada),
+  // solo se cambia ese texto; si se cambiara todo el botón se borraría el ícono.
+  const labelEl = triggerButton.querySelector("[data-btn-label]") || triggerButton;
+  const originalText = labelEl.textContent;
   triggerButton.disabled = true;
-  triggerButton.textContent = "Desembolsando...";
+  labelEl.textContent = "Desembolsando...";
 
   let result;
   try {
@@ -284,7 +334,7 @@ async function handleDisburse(offer, selectElement, triggerButton) {
       monthlyInstallment: offer.monthlyInstallment,
     });
   } catch (error) {
-    triggerButton.textContent = originalText;
+    labelEl.textContent = originalText;
     refreshDisburseButton(triggerButton);
     await showError("No pudimos desembolsar el crédito", error.message || "Inténtalo nuevamente en unos momentos.");
     return;
@@ -305,7 +355,7 @@ async function handleDisburse(offer, selectElement, triggerButton) {
   } catch {
     await showWarning("Datos sin actualizar", "El crédito se desembolsó, pero no pudimos recargar la página. Actualízala.");
   } finally {
-    triggerButton.textContent = originalText;
+    labelEl.textContent = originalText;
     refreshDisburseButton(triggerButton);
   }
 }
