@@ -17,7 +17,7 @@ export function createAccountCard(account) {
   }
 
   const card = document.createElement("article");
-  card.className = "flex flex-col gap-3 rounded-xl border border-border bg-surface p-5";
+  card.className = "flex flex-col gap-3 rounded-xl border border-border bg-surface p-5 shadow-info shadow-2xs";
 
   const header = document.createElement("div");
   header.className = "flex flex-wrap items-center justify-between gap-2";
