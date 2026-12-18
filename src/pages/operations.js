@@ -1,29 +1,29 @@
 // S2-05 a S2-07 · Responsable: Juan M · Página: operaciones (pages/operations.html?type=): base, depósito y retiro
 // S2-08 y S2-09 · Responsable: David · Página: operaciones (pages/operations.html?type=): transferencias
-import { requireAuth } from "../utils/session.js";
-import { renderLayout } from "../components/layout.js";
-import { showError, showSuccess, confirmAction } from "../utils/alerts.js";
-import { getAccountsByUser } from "../api/accounts.api.js";
+
+import { requireAuth } from "../utils/session.js"; // Revisa si el usuario inició sesión
+import { renderLayout } from "../components/layout.js"; 
+import { showError, showSuccess, confirmAction } from "../utils/alerts.js"; 
+import { getAccountsByUser } from "../api/accounts.api.js"; // Trae las cuentas del usuario desde el backend
 import {
   formatCurrency,
   maskAccountNumber,
   formatAccountType,
   escapeHtml,
-} from "../utils/format.js";
+} from "../utils/format.js"; // Formatea dinero, oculta números de cuenta y limpia texto
 import {
-  parseAmount,
-  deposit,
+  parseAmount, // validar monto
+  deposit, 
   withdraw,
-  transferBetweenOwnAccounts,
+  transferBetweenOwnAccounts, 
   transferToThirdParty,
-} from "../services/operations.service.js";
+} from "../services/operations.service.js"; 
 
 const VALID_TYPES = ["deposit", "withdrawal", "transfer"];
 
-/**
- * Arranca pages/operations.html?type=deposit|withdrawal|transfer.
- */
+
 export async function initOperationsPage() {
+  // 1. Verifica quién está conectado; si no hay sesión, lo saca al login
   const user = requireAuth();
   if (!user) {
     return;
@@ -32,6 +32,7 @@ export async function initOperationsPage() {
   try {
     renderLayout({ activePage: "operations", user });
 
+    // 2. Lee la URL para saber si el usuario entró a depositar, retirar o transferir
     const params = new URLSearchParams(window.location.search);
     const type = params.get("type");
 
@@ -43,10 +44,12 @@ export async function initOperationsPage() {
       return;
     }
 
+    // 3. Pide al backend todas las cuentas del usuario logueado
     const accounts = await getAccountsByUser(user.id);
-    const accountSelect = document.querySelector("#account-select");
+    const accountSelect = document.querySelector("#account-select"); // Menú desplegable de cuenta origen
     accountSelect.innerHTML = "";
 
+    // Verifica si tiene cuentas
     if (accounts.length === 0) {
       const opcion = document.createElement("option");
       opcion.value = "";
@@ -55,21 +58,23 @@ export async function initOperationsPage() {
       return;
     }
 
+    // Llena el menú desplegable con las cuentas y sus saldos actuales en la vista de operations.html
     const renderSourceAccounts = () => {
-      const currentVal = accountSelect.value;
+      const currentVal = accountSelect.value; // Guarda cuál estaba elegida antes de limpiar
       accountSelect.innerHTML = "";
       for (const account of accounts) {
         const opcion = document.createElement("option");
-        opcion.value = account.id;
-        const label = `${formatAccountType(account.type)} ${maskAccountNumber(account.number)} — ${formatCurrency(account.balance)}`;
+        opcion.value = account.id; // Valor interno: el ID de la cuenta
+        const label = `${formatAccountType(account.type)} ${maskAccountNumber(account.number)} — ${formatCurrency(account.balance)}`; //Pinta los valores de forma bonita
         opcion.textContent = account.status === "active" ? label : `${label} (Bloqueada)`;
         accountSelect.append(opcion);
       }
-      if (currentVal) accountSelect.value = currentVal;
+      if (currentVal) accountSelect.value = currentVal; // Vuelve a dejar marcada la misma cuenta
     };
 
     renderSourceAccounts();
 
+    // Elementos del HTML que vamos a leer o cambiar en pantalla
     const titleEl = document.querySelector("#operation-title");
     const subtitleEl = document.querySelector("#operation-subtitle");
     const submitBtn = document.querySelector("#submit-btn");
@@ -80,9 +85,10 @@ export async function initOperationsPage() {
     const descriptionInput = document.querySelector("#description-input");
     const receiptSection = document.querySelector("#receipt-section");
 
-    let transferModeSelect = null;
-    let ownTargetSelect = null;
+    let transferModeSelect = null; // Selector de modalidad (solo se usa en transferencias)
+    let ownTargetSelect = null;    // Selector de cuenta destino propia (solo en transferencias)
 
+    // Cambia los textos y campos visibles según el tipo de operación
     if (type === "deposit") {
       titleEl.textContent = "Depositar dinero";
       subtitleEl.textContent = "Agrega saldo a una de tus cuentas activas.";
@@ -98,6 +104,7 @@ export async function initOperationsPage() {
 
       destinationGroup.classList.remove("hidden");
 
+      // Crea el selector para elegir entre "cuentas propias" o "terceros"
       const modeWrapper = document.createElement("div");
       modeWrapper.className = "mb-4";
       modeWrapper.innerHTML = `
@@ -117,6 +124,7 @@ export async function initOperationsPage() {
       ownTargetSelect.className = destinationInput.className;
       destinationGroup.appendChild(ownTargetSelect);
 
+      // Llena el destino con las cuentas del usuario, quitando la que eligió como origen
       const renderOwnTargetOptions = () => {
         const selectedSourceId = accountSelect.value;
         ownTargetSelect.innerHTML = "";
@@ -142,6 +150,7 @@ export async function initOperationsPage() {
         }
       };
 
+      // Muestra la lista de cuentas propias o la caja de texto para terceros según lo elegido
       const syncTransferModeUI = () => {
         const isOwn = transferModeSelect.value === "own";
         if (isOwn) {
@@ -156,6 +165,7 @@ export async function initOperationsPage() {
         }
       };
 
+      // Si solo tiene 1 cuenta, lo pasa directo a transferencia a terceros
       if (accounts.length < 2) {
         transferModeSelect.value = "third_party";
       }
@@ -165,10 +175,12 @@ export async function initOperationsPage() {
       transferModeSelect.addEventListener("change", syncTransferModeUI);
     }
 
+    // 5. Cuando el usuario envía el formulario
     form.addEventListener("submit", async (event) => {
-      event.preventDefault();
+      event.preventDefault(); // Evita que la página se recargue sola
 
       try {
+        // Busca los datos completos de la cuenta que eligio el usuario
         const selectedAccount = accounts.find(
           (cuenta) => String(cuenta.id) === accountSelect.value
         );
@@ -183,7 +195,8 @@ export async function initOperationsPage() {
           return;
         }
 
-        const transferMode = transferModeSelect?.value || "own";
+        // Si es transferencia, valida la cuenta destino (propia o de terceros)
+        const transferMode = transferModeSelect?.value || "own"; // si es indefinido no muestra error
         let targetOwnAccount = null;
         let targetThirdPartyNumber = "";
 
@@ -197,7 +210,7 @@ export async function initOperationsPage() {
               return;
             }
 
-            targetOwnAccount = accounts.find(
+            targetOwnAccount = accounts.find(   //Buscar cuenta destino
               (cuenta) => String(cuenta.id) === ownTargetSelect?.value
             );
 
@@ -232,9 +245,11 @@ export async function initOperationsPage() {
           }
         }
 
-        const amount = parseAmount(amountInput.value);
-        const description = descriptionInput.value.trim();
+        // Convierte el monto a número y revisa que sea mayor a 0
+        const amount = parseAmount(amountInput.value); // cantidad
+        const description = descriptionInput.value.trim(); // lo que se ponga en descripcion
 
+        // Arma el resumen que se muestra antes de confirmar y también en el comprobante final
         let resumenHtml = `
           <p><strong>Cuenta origen:</strong> ${formatAccountType(selectedAccount.type)} ${maskAccountNumber(selectedAccount.number)}</p>
           <p><strong>Monto:</strong> ${formatCurrency(amount)}</p>
@@ -254,6 +269,7 @@ export async function initOperationsPage() {
           resumenHtml += `<p><strong>Descripción:</strong> ${escapeHtml(description)}</p>`;
         }
 
+        // Muestra la ventana de confirmación; si el usuario cancela, frena aquí
         const confirmed = await confirmAction({
           title: `¿${titleEl.textContent}?`,
           html: resumenHtml,
@@ -264,6 +280,7 @@ export async function initOperationsPage() {
           return;
         }
 
+        //Llama al servicio (operations.service.js) para mover el dinero en el backend
         let result = null;
         let nuevoSaldoHtml = "";
 
@@ -282,7 +299,7 @@ export async function initOperationsPage() {
           });
           nuevoSaldoHtml = `<p><strong>Nuevo saldo:</strong> ${formatCurrency(result.account.balance)}</p>`;
         } else if (type === "transfer") {
-          if (transferMode === "own") {
+          if (transferMode === "own") {  // Cuenta propia
             result = await transferBetweenOwnAccounts({
               fromAccountId: selectedAccount.id,
               toAccountId: targetOwnAccount.id,
@@ -298,12 +315,14 @@ export async function initOperationsPage() {
             });
           }
 
+          // Actualiza los saldos en la lista local y refresca el desplegable
           result.accounts.forEach((updated) => {
             const idx = accounts.findIndex((a) => a.id === updated.id);
             if (idx !== -1) accounts[idx] = updated;
           });
           renderSourceAccounts();
 
+          // Saca los 2 movimientos que devolvió el backend: salida (txOut) y entrada (txIn)
           const [txOut, txIn] = result.transactions;
           nuevoSaldoHtml = `
             <p><strong>Referencia:</strong> ${escapeHtml(txOut.transferId)}</p>
@@ -315,6 +334,7 @@ export async function initOperationsPage() {
           }
         }
 
+        // 7. Esconde el formulario y muestra el comprobante con los nuevos saldos
         form.classList.add("hidden");
         receiptSection.classList.remove("hidden");
 
@@ -344,6 +364,7 @@ export async function initOperationsPage() {
 
         await showSuccess("Operación realizada con éxito.");
 
+        // Al hacer clic en "Hacer otra operación", recarga la página para empezar de cero
         document.querySelector("#new-operation-btn").addEventListener("click", () => {
           window.location.reload();
         });

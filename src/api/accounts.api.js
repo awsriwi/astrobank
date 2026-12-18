@@ -22,8 +22,8 @@ import { get, post, patch } from "./http.js";
  * @throws {Error} Si no hay conexión con el backend.
  */
 export async function getAccountsByUser(userId) {
-  const params = new URLSearchParams({ userId });
-  return await get(`/accounts?${params}`);
+  const params = new URLSearchParams({ userId }); 
+  return await get(`/accounts?${params}`); //pide las cuentas del usuario loggeado
 }
 
 /**

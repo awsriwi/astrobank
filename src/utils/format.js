@@ -36,6 +36,8 @@ export function formatCurrency(amount) {
  * @returns {string} Ej.: "4001234567" → "•••• 4567".
  * @throws {Error} Si number está vacío.
  */
+
+//Ocultar primeros 4 numeros
 export function maskAccountNumber(number) {
   if (typeof number !== "string" || number.trim() === "") {
     throw new Error("El número de cuenta está vacío.");
@@ -50,6 +52,8 @@ export function maskAccountNumber(number) {
  * @returns {string} "Ahorros" o "Corriente".
  * @throws {Error} Si el tipo no existe.
  */
+
+//Traduce el tipo de cuenta
 export function formatAccountType(type) {
   // Object.hasOwn evita aceptar nombres heredados de Object, como "toString".
   if (!Object.hasOwn(ACCOUNT_TYPES, type)) {
