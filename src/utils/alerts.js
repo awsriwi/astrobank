@@ -12,7 +12,7 @@ const alertConfig = {
   buttonsStyling: false,
 
   customClass: {
-    popup: "bgsurface! text-text! rounded-xl! font-primary!",
+    popup: "bg-surface! text-text! rounded-xl! font-primary!",
 
     /*titulos de las alertas*/
     title: "font-display! text-text! font-bold!",
@@ -54,7 +54,7 @@ const alertConfig = {
     `,
 
     /*contenedor de botones*/
-    actions: gap-3
+    actions: "gap-3"
   },
 
   /*ANIMACIONES*/
@@ -78,7 +78,7 @@ export async function showSuccess(title, text) {
     titleText: title,
     text: text,
 
-    icon: "sucess",
+    icon: "success",
     iconColor: "var(--color-success)",
 
     confirmButtonText: "Continuar"
@@ -94,7 +94,7 @@ export async function showError(title, text) {
     text: text,
 
     icon: "error",
-    iconColor: "var(--color-danger",
+    iconColor: "var(--color-danger)",
 
     confirmButtonText: "Entendido"
   });
@@ -109,7 +109,7 @@ export async function showWarning(title, text) {
     text: text,
 
     icon: "warning",
-    iconColor: "var(--color-warning",
+    iconColor: "var(--color-warning)",
 
     confirmButtonText: "Entendido"
   });
@@ -146,50 +146,3 @@ export async function confirmAction({
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-/**
- * Muestra un error (credenciales incorrectas, saldo insuficiente, backend sin conexión...).
- *
- * @param {string} title
- * @param {string} [text]
- * @returns {Promise<void>} Se resuelve cuando el usuario cierra la alerta.
- */
-export async function showError(title, text) {
-  throw new Error("TODO S1-05");
-}
-
-/**
- * Muestra una advertencia (por ejemplo, a un menor de edad: debe acercarse a la oficina más cercana).
- *
- * @param {string} title
- * @param {string} [text]
- * @returns {Promise<void>} Se resuelve cuando el usuario cierra la alerta.
- */
-export async function showWarning(title, text) {
-  throw new Error("TODO S1-05");
-}
-
-/**
- * Pide confirmación antes de una acción: resumen de una operación, bloqueo de cuenta, cierre de sesión...
- *
- * @param {Object} options
- * @param {string} options.title
- * @param {string} [options.html] Resumen que se muestra; los datos que escribió el usuario van con escapeHtml (format.js).
- * @param {string} [options.confirmText] Texto del botón de confirmar; por defecto "Confirmar".
- * @param {string} [options.cancelText] Texto del botón de cancelar; por defecto "Cancelar".
- * @returns {Promise<boolean>} true si confirmó; false si canceló o cerró la alerta.
- */
-export async function confirmAction({ title, html, confirmText = "Confirmar", cancelText = "Cancelar" }) {
-  throw new Error("TODO S1-05");
-}

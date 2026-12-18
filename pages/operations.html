@@ -1,26 +1,77 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AstroBank · Operaciones</title>
-    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
-    <link rel="stylesheet" href="/src/styles/main.css" />
-    <script type="module" src="/src/pages/operations.js"></script>
-  </head>
-  <body class="flex min-h-screen flex-col bg-canvas text-ink">
-    <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
-      <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
-        <img src="/img/logo.svg" alt="AstroBank" width="160" height="40" />
-        <nav aria-label="Navegación principal">
-          <!-- S1-05 · Laura: layout.js pinta aquí la navegación (cerrar sesión con confirmación: S1-09) -->
-        </nav>
-      </div>
-    </header>
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-      <h1 class="text-3xl font-bold text-primary">Operaciones</h1>
-      <!--
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroBank · Operaciones</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <script type="module" src="/src/pages/operations.js"></script>
+</head>
+
+<body class="flex min-h-screen flex-col bg-canvas text-ink">
+  <header class="border-t-4 border-b border-t-accent border-b-line bg-surface">
+    <div class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
+      <img src="/img/logo.svg" alt="AstroBank" width="160" height="40" />
+      <nav aria-label="Navegación principal">
+        <!-- S1-05 · Laura: layout.js pinta aquí la navegación (cerrar sesión con confirmación: S1-09) -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
+    <h1 id="operation-title" class="text-3xl font-bold text-primary mb-2">Operaciones</h1>
+    <p id="operation-subtitle" class="text-sm text-muted mb-6"></p>
+
+    <form id="operation-form" class="bg-surface border border-border rounded-xl p-6 space-y-5" novalidate>
+      <div>
+        <label for="account-select" class="block text-sm font-medium text-text mb-1">
+          Cuenta
+        </label>
+        <select id="account-select" name="accountId"
+          class="w-full rounded-lg border border-border bg-canvas px-3 py-2 text-text">
+          <option value="">Cargando cuentas...</option>
+        </select>
+      </div>
+
+      <div id="destination-group" class="hidden">
+        <label for="destination-input" class="block text-sm font-medium text-text mb-1">
+          Número de cuenta destino
+        </label>
+        <input id="destination-input" name="destinationNumber" type="text" placeholder="Ej. 4001234568"
+          class="w-full rounded-lg border border-border bg-canvas px-3 py-2 text-text" />
+      </div>
+
+      <div>
+        <label for="amount-input" class="block text-sm font-medium text-text mb-1">
+          Monto (COP)
+        </label>
+        <input id="amount-input" name="amount" type="text" inputmode="numeric" placeholder="Ej. 50000"
+          class="w-full rounded-lg border border-border bg-canvas px-3 py-2 text-text" />
+      </div>
+
+      <div>
+        <label for="description-input" class="block text-sm font-medium text-text mb-1">
+          Descripción (opcional)
+        </label>
+        <input id="description-input" name="description" type="text" maxlength="120" placeholder="Ej. Pago de arriendo"
+          class="w-full rounded-lg border border-border bg-canvas px-3 py-2 text-text" />
+      </div>
+
+      <button id="submit-btn" type="submit"
+        class="w-full bg-primary text-text font-semibold rounded-lg px-4 py-3 hover:bg-secondary transition cursor-pointer">
+        Continuar
+      </button>
+    </form>
+
+    <section id="receipt-section" class="hidden mt-6 bg-surface border border-border rounded-xl p-6 space-y-4">
+    </section>
+  </main>
+
+
+
+  <!--
         Operaciones: operations.html?type=deposit | withdrawal | transfer
         Lo que pide la guía para esta vista (sección 4 · M4 y criterios 8.1 · Operaciones):
         - Página protegida: sin sesión activa redirige al login.
@@ -35,10 +86,11 @@
         - Al terminar: comprobante.
         Lógica: src/pages/operations.js · S2-05 a S2-07 · Juan M · S2-08 y S2-09 · David
       -->
-    </main>
 
-    <footer class="bg-primary-950 text-primary-100">
-      <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son ficticios.</p>
-    </footer>
-  </body>
+  <footer class="bg-primary-950 text-primary-100">
+    <p class="mx-auto w-full max-w-5xl px-4 py-4 text-sm">AstroBank · Prototipo académico. Todos los datos son
+      ficticios.</p>
+  </footer>
+</body>
+
 </html>

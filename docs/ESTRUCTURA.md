@@ -12,8 +12,7 @@ astrobank/
 │   ├── accounts.html
 │   ├── account.html            Detalle: account.html?id=<id>
 │   ├── operations.html         Operación: operations.html?type=deposit|withdrawal|transfer
-│   ├── history.html
-│   └── profile.html
+│   └── history.html
 ├── public/                     Archivos que Vite sirve tal cual, sin procesarlos
 │   └── img/                    Imágenes del sitio
 │       └── logo.svg            Logo provisional: solo la palabra "AstroBank"
@@ -44,8 +43,7 @@ astrobank/
 │   │   ├── accounts.js
 │   │   ├── account.js
 │   │   ├── operations.js
-│   │   ├── history.js
-│   │   └── profile.js
+│   │   └── history.js
 │   └── styles/                 Estilos: Tailwind CSS y los tokens de marca en @theme
 │       └── main.css
 ├── db/                         Datos de JSON Server: db.json es la semilla versionada; db.local.json, la copia local ignorada

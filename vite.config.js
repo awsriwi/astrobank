@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 const root = dirname(fileURLToPath(import.meta.url));
 
 // Páginas de pages/. Cada una es una entrada del build (aplicación multipágina).
-const pages = ["login", "register", "dashboard", "accounts", "account", "operations", "history", "profile"];
+const pages = ["login", "register", "dashboard", "accounts", "account", "operations", "history", "credit"];
 
 export default defineConfig({
   // Multipágina: sin respaldo SPA, una ruta que no existe responde 404 en vez de servir index.html.

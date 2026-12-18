@@ -1,6 +1,5 @@
 // S2-02, S2-03 · Responsable: Bryan · Componente: tarjeta de cuenta
 // S2-04 · Responsable: David · Componente: estado de bloqueo de la cuenta
-// TODO S2-04: createStatusBadge (David)
 
 import { formatAccountType, formatCurrency, maskAccountNumber } from "../utils/format.js";
 
@@ -18,7 +17,7 @@ export function createAccountCard(account) {
   }
 
   const card = document.createElement("article");
-  card.className = "flex flex-col gap-3 rounded-xl border border-border bg-surface p-5";
+  card.className = "flex flex-col gap-3 rounded-xl border border-border bg-surface p-5 shadow-info shadow-2xs";
 
   const header = document.createElement("div");
   header.className = "flex flex-wrap items-center justify-between gap-2";
@@ -53,5 +52,17 @@ export function createAccountCard(account) {
  * @throws {Error} Si el estado no es "active" ni "blocked".
  */
 export function createStatusBadge(status) {
-  throw new Error("TODO S2-04");
+  if (status !== "active" && status !== "blocked") {
+    throw new Error(`Estado de cuenta inválido: ${status}`);
+  }
+
+  const badge = document.createElement("span");
+  const isActive = status === "active";
+
+  badge.textContent = isActive ? "Activa" : "Bloqueada";
+  badge.className = isActive
+    ? "inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800"
+    : "inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800";
+
+  return badge;
 }
